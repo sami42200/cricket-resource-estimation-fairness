@@ -1,0 +1,6 @@
+__pycache__/
+.ipynb_checkpoints/
+.env
+*.pyc
+/kaggle/
+/DLS_PAPER_2/

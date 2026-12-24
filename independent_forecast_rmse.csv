@@ -1,0 +1,15 @@
+format,model,gender_balanced_rmse_runs
+ODI,H0,45.06824
+ODI,Public_empirical,45.21811
+ODI,Public_fixed,45.22729
+ODI,H1,45.49168
+ODI,H2,45.57832
+ODI,H3,45.62485
+ODI,Proportional,52.76635
+T20,H1,29.35163
+T20,H2,29.48442
+T20,H3,29.49914
+T20,H0,30.03324
+T20,Public_empirical,31.44435
+T20,Public_fixed,31.72116
+T20,Proportional,33.50596

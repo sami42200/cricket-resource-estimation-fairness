@@ -1,0 +1,18 @@
+# Known versions from the recorded Kaggle run; other dependencies unpinned.
+numpy==2.1.3
+pandas==2.3.3
+torch
+scipy
+statsmodels
+cvxpy
+pyarrow
+matplotlib
+requests
+urllib3
+tqdm
+IPython
+jupyter
+pymupdf
+openpyxl
+xlsxwriter
+python-docx

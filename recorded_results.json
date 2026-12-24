@@ -1,0 +1,37 @@
+{
+  "provenance": "Transcribed from recorded notebook outputs, Parts 9D, 9E, 10A and 10B; not independently rerun.",
+  "historical_matches": 8150,
+  "reserved_matches": 1093,
+  "total_matches": 9243,
+  "independent_forecast_matches": 979,
+  "independent_forecast_states": 22914,
+  "independent_decision_matches": 914,
+  "independent_decision_checkpoints": 4522,
+  "historical_t20_interaction_pp": {
+    "estimate": 0.842419,
+    "ci95": [
+      0.349213,
+      1.335625
+    ]
+  },
+  "independent_t20_interaction_pp": {
+    "n": 763,
+    "estimate": 0.5091824459685974,
+    "ci95": [
+      -0.07039876666388278,
+      1.0887636586010776
+    ],
+    "p_value": 0.08443533704869341,
+    "criterion_met": false
+  },
+  "internal_audit": {
+    "implemented_checks": 279,
+    "passed": 279,
+    "failed": 0,
+    "forecasts_checked": 160398,
+    "decisions_checked": 27132
+  },
+  "protocol_sha256": "101b82d779156bac856acb946e9501172e335179b1a167f7e66387e153feb5ed",
+  "protocol_manifest_sha256": "145596d2534381208b4491370ebfe9aa85f037fdc88f6e80ac33b9d78f5da19b",
+  "official_professional_DLS_reconstructed": false
+}
