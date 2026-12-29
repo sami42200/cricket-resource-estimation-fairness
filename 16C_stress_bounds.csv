@@ -1,0 +1,10 @@
+cohort,probability_model,rule,epsilon,original_difference,minimum_difference,maximum_difference,direction_robust
+later_test,Logistic_calibrated,H1,0.02,1.662659,1.423108,1.901753,True
+later_test,Logistic_calibrated,H1,0.05,1.662659,1.063781,2.249222,True
+later_test,Logistic_calibrated,H1,0.10,1.662659,0.466549,2.803957,True
+later_test,Logistic_calibrated,H2,0.02,1.511453,1.279078,1.743225,True
+later_test,Logistic_calibrated,H2,0.05,1.511453,0.930517,2.080167,True
+later_test,Logistic_calibrated,H2,0.10,1.511453,0.351227,2.621867,True
+later_test,Logistic_calibrated,H4,0.02,0.098386,-0.000573,0.197345,False
+later_test,Logistic_calibrated,H4,0.05,0.098386,-0.149011,0.345783,False
+later_test,Logistic_calibrated,H4,0.10,0.098386,-0.396408,0.593180,False

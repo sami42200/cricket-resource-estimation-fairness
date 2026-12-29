@@ -1,0 +1,13 @@
+probability_model,rule,regret_difference,regret_low,regret_high,observed_difference,observed_minus_expected
+GradientBoosting_calibrated,H0,1.303823,0.833222,1.774423,1.316800,0.012978
+GradientBoosting_calibrated,H1,1.496338,1.123803,1.868873,1.958019,0.461681
+GradientBoosting_calibrated,H2,1.399931,1.005746,1.794116,1.994774,0.594843
+GradientBoosting_calibrated,H3,1.394219,0.995867,1.792572,1.984993,0.590774
+GradientBoosting_calibrated,H4,0.042921,-0.101365,0.187207,-0.162177,-0.205098
+GradientBoosting_calibrated,Proportional,1.254931,0.841012,1.668849,0.503397,-0.751533
+Logistic_calibrated,H0,1.408064,0.862664,1.953463,1.316800,-0.091263
+Logistic_calibrated,H1,1.662659,1.203086,2.122233,1.958019,0.295359
+Logistic_calibrated,H2,1.511453,1.074077,1.948828,1.994774,0.483321
+Logistic_calibrated,H3,1.505742,1.061432,1.950051,1.984993,0.479251
+Logistic_calibrated,H4,0.098386,-0.067048,0.263820,-0.162177,-0.260563
+Logistic_calibrated,Proportional,1.098953,0.635860,1.562045,0.503397,-0.595555

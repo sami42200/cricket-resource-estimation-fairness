@@ -1,0 +1,12 @@
+minimum_favoured_probability,category,category_switches,observed_better,observed_worse,observed_contribution,logistic_expected_contribution,boosting_expected_contribution
+0.50,both_away,189,51,135,1.876083,1.826854,1.792552
+0.50,both_towards,78,42,36,-0.092408,-0.345079,-0.361095
+0.50,model_disagreement,43,15,28,0.211099,0.029678,-0.031526
+0.55,both_away,163,41,120,1.766722,1.737513,1.697658
+0.55,both_towards,56,31,25,-0.095894,-0.317732,-0.312873
+0.55,model_disagreement,11,3,8,0.065883,0.007279,-0.008610
+0.60,both_away,130,30,99,1.598200,1.599440,1.576950
+0.60,both_towards,41,24,17,-0.103643,-0.266986,-0.259217
+0.60,model_disagreement,1,0,1,0.024728,-0.005145,0.006594
+0.70,both_away,84,14,70,1.288323,1.263936,1.261454
+0.70,both_towards,7,5,2,-0.055475,-0.064080,-0.056313

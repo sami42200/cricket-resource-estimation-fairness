@@ -1,0 +1,10 @@
+group,matches,checkpoints,metric,estimate,low,high
+balanced,376,669,matched_scale_rmse_gain,0.018034,-0.604850,0.631801
+balanced,376,669,observed_delta,1.591133,-0.787918,3.949171
+balanced,376,669,expected_delta,2.390122,1.250725,3.659642
+female,161,296,matched_scale_rmse_gain,-0.180646,-1.122502,0.753380
+female,161,296,observed_delta,1.728778,-2.173996,5.402187
+female,161,296,expected_delta,2.807838,1.135660,4.782523
+male,215,373,matched_scale_rmse_gain,0.182558,-0.672906,1.021666
+male,215,373,observed_delta,1.453488,-1.332680,4.229161
+male,215,373,expected_delta,1.972406,0.484315,3.623835

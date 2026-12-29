@@ -1,0 +1,9 @@
+rule,metric,countries,estimate,low,high,status
+H1,rmse_gain,105,2.069449,0.761003,3.377895,estimated
+H1,matched_scale_rmse_gain,105,1.408463,0.802616,2.014310,estimated
+H1,observed_delta,105,1.959975,0.958241,2.961708,estimated
+H1,expected_delta,105,1.666663,1.207525,2.125801,estimated
+H2,rmse_gain,105,1.891210,0.541568,3.240853,estimated
+H2,matched_scale_rmse_gain,105,1.230224,0.612552,1.847896,estimated
+H2,observed_delta,105,1.996730,0.972529,3.020931,estimated
+H2,expected_delta,105,1.515456,1.079021,1.951892,estimated

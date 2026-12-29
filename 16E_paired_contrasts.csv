@@ -1,0 +1,9 @@
+rule,group,contrast,metric,estimate,bootstrap_se,low,high,replications
+H1,balanced,exact_minus_different_wickets,rmse_gain,-1.423617,0.616758,-2.642242,-0.216073,10000
+H1,balanced,exact_minus_different_wickets,matched_scale_rmse_gain,-1.270072,0.425975,-2.110030,-0.420252,10000
+H1,balanced,exact_minus_different_wickets,observed_delta,-0.114020,1.230256,-2.495910,2.310868,10000
+H1,balanced,exact_minus_different_wickets,expected_delta,1.123598,0.641748,-0.059389,2.431461,10000
+H2,balanced,exact_minus_different_wickets,rmse_gain,-1.372576,0.607735,-2.565712,-0.179443,10000
+H2,balanced,exact_minus_different_wickets,matched_scale_rmse_gain,-1.219032,0.386034,-1.970187,-0.455566,10000
+H2,balanced,exact_minus_different_wickets,observed_delta,-0.656500,1.206591,-3.006479,1.687047,10000
+H2,balanced,exact_minus_different_wickets,expected_delta,1.044603,0.636050,-0.144311,2.327234,10000

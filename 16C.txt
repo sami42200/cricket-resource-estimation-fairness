@@ -1,0 +1,339 @@
+==========================================================================================
+PART 16C — EXPECTED DECISION REGRET
+==========================================================================================
+Output directory: /kaggle/working/Part16C_ruevo22p
+Part 16C | Stage 12/12: 100%
+ 12/12 [00:09<00:00,  1.46stage/s, elapsed=0.15 min]
+
+==========================================================================================
+STAGE 1/12 — Locating saved Part 16B predictions
+==========================================================================================
+Searching Kaggle storage: 100%
+ 2/2 [00:00<00:00, 118.47location/s]
+Using Part 16B directory: /kaggle/working/Part16B_4y84q3wf
+Available datasets: ['later_test', 'historical_test', 'franchise_test']
+Completed: Saved prediction discovery | 0.02 seconds
+
+==========================================================================================
+STAGE 2/12 — Verifying prediction-file integrity
+==========================================================================================
+Verifying prediction fingerprints: 100%
+ 3/3 [00:00<00:00, 117.47file/s]
+later_test — SHA256 VERIFIED
+440411a82bddc19184b66c9212999d5b29fc4bb71e0e091625932f8a541123fe
+historical_test — SHA256 VERIFIED
+3a19c0cd375c655b1a4848ee84aa561cc0d9c31fa3c0ce4c3e3099ab30389d7e
+franchise_test — SHA256 VERIFIED
+78caaf606a79b976fd3974168dd718411b0df37d8096b0298c1bf02cdd6e5599
+Completed: Prediction integrity verification | 0.03 seconds
+
+==========================================================================================
+STAGE 3/12 — Loading and validating probability predictions
+==========================================================================================
+Loading test datasets: 100%
+ 3/3 [00:00<00:00, 19.93dataset/s]
+later_test | Matches: 763 | Checkpoints: 3810 | VERIFIED
+historical_test | Matches: 1741 | Checkpoints: 8956 | VERIFIED
+franchise_test | Matches: 473 | Checkpoints: 2643 | VERIFIED
+Completed: Prediction validation | 0.13 seconds
+
+==========================================================================================
+STAGE 4/12 — Identifying existing adjudication thresholds
+==========================================================================================
+Checking adjudication rules: 100%
+ 3/3 [00:00<00:00, 90.92cohort/s]
+later_test | Rules: ['Public', 'Proportional', 'H0', 'H1', 'H2', 'H3', 'H4']
+historical_test | Rules: ['Public', 'Proportional']
+franchise_test | Rules: ['Public', 'Proportional', 'H4']
+Completed: Adjudication threshold validation | 0.03 seconds
+
+==========================================================================================
+STAGE 5/12 — Constructing three-outcome decision-loss framework
+==========================================================================================
+Testing expected-loss identities: 100%
+ 101/101 [00:00<00:00, 4806.93probability/s]
+Expected-loss unit tests passed.
+Completed: Expected regret functions | 0.02 seconds
+
+==========================================================================================
+STAGE 6/12 — Estimating model-implied adjudication regret
+==========================================================================================
+Computing expected regret: 100%
+ 48/48 [00:00<00:00, 51.25comparison/s]
+
+A. PRIMARY EXPECTED DECISION REGRET
+         cohort         rule  matches  observed_loss  expected_loss  minimum_expected_loss  expected_regret  optimal_action_agreement_pct  regret_over_10_pct
+     later_test       Public      763       12.37367       13.68218               11.99914          1.68304                      92.05389             5.35712
+     later_test Proportional      763       12.87707       14.78113               11.99914          2.78200                      89.27192             7.89885
+     later_test           H0      763       13.69047       15.09024               11.99914          3.09111                      90.17901             7.50330
+     later_test           H1      763       14.33169       15.34484               11.99914          3.34570                      89.47584             8.07980
+     later_test           H2      763       14.36845       15.19363               11.99914          3.19450                      89.71236             7.85823
+     later_test           H3      763       14.35867       15.18792               11.99914          3.18879                      89.66932             7.90127
+     later_test           H4      763       12.21150       13.78057               11.99914          1.78143                      91.87827             5.36931
+historical_test       Public     1741       12.61763       13.72969               12.12393          1.60576                      92.69305             4.99613
+historical_test Proportional     1741       13.45917       15.05705               12.12393          2.93312                      89.72622             7.97251
+ franchise_test       Public      473       17.80522       19.17285               16.32244          2.85041                      88.51284             8.33853
+ franchise_test Proportional      473       20.88319       18.55067               16.32244          2.22823                      88.77939             7.44526
+ franchise_test           H4      473       17.88289       19.10450               16.32244          2.78206                      88.57689             8.21786
+Completed: Expected regret estimation | 2.24 seconds
+
+==========================================================================================
+STAGE 7/12 — Estimating dependence-aware uncertainty intervals
+==========================================================================================
+Country-dyadic inference: 100%
+ 14/14 [00:05<00:00,  2.65comparison/s]
+
+B. EXPECTED VERSUS OBSERVED DECISION DIFFERENCES
+          probability_model         rule  regret_difference  regret_low  regret_high  observed_difference  observed_minus_expected
+GradientBoosting_calibrated           H0           1.303823    0.833222     1.774423             1.316800                 0.012978
+GradientBoosting_calibrated           H1           1.496338    1.123803     1.868873             1.958019                 0.461681
+GradientBoosting_calibrated           H2           1.399931    1.005746     1.794116             1.994774                 0.594843
+GradientBoosting_calibrated           H3           1.394219    0.995867     1.792572             1.984993                 0.590774
+GradientBoosting_calibrated           H4           0.042921   -0.101365     0.187207            -0.162177                -0.205098
+GradientBoosting_calibrated Proportional           1.254931    0.841012     1.668849             0.503397                -0.751533
+        Logistic_calibrated           H0           1.408064    0.862664     1.953463             1.316800                -0.091263
+        Logistic_calibrated           H1           1.662659    1.203086     2.122233             1.958019                 0.295359
+        Logistic_calibrated           H2           1.511453    1.074077     1.948828             1.994774                 0.483321
+        Logistic_calibrated           H3           1.505742    1.061432     1.950051             1.984993                 0.479251
+        Logistic_calibrated           H4           0.098386   -0.067048     0.263820            -0.162177                -0.260563
+        Logistic_calibrated Proportional           1.098953    0.635860     1.562045             0.503397                -0.595555
+Completed: Country-dyadic uncertainty | 6.01 seconds
+
+==========================================================================================
+STAGE 8/12 — Decomposing regret by distance from public par
+==========================================================================================
+Boundary regret decomposition: 100%
+ 18/18 [00:00<00:00, 182.59comparison/s]
+
+C. REGRET BY DISTANCE FROM PUBLIC PAR
+rule distance  checkpoints  switches  expected_benefit  expected_harm  expected_contribution  observed_contribution  conditional_regret_difference
+  H2      0-1          232       151          0.186602       0.646955               0.460353               0.556380                       8.491173
+  H2      2-3          263        77          0.150554       0.426449               0.275896               0.413956                       4.529765
+  H2      4-5          260        45          0.026556       0.358536               0.331979               0.437009                       5.509047
+  H2     6-10          579        28          0.014594       0.339032               0.324438               0.441644                       2.367096
+  H2    11-20          951         9          0.000000       0.118787               0.118787               0.145785                       0.494902
+  H2      21+         1525         0          0.000000       0.000000               0.000000               0.000000                       0.000000
+  H4      0-1          232       113          0.209943       0.270789               0.060847              -0.353361                       1.122310
+  H4      2-3          263        36          0.096876       0.081901              -0.014975               0.107845                      -0.245872
+  H4      4-5          260         5          0.010251       0.036658               0.026407               0.061193                       0.438209
+  H4     6-10          579         3          0.000000       0.026108               0.026108               0.022145                       0.190483
+  H4    11-20          951         0          0.000000       0.000000               0.000000               0.000000                       0.000000
+  H4      21+         1525         0          0.000000       0.000000               0.000000               0.000000                       0.000000
+Completed: Boundary regret decomposition | 0.18 seconds
+
+==========================================================================================
+STAGE 9/12 — Evaluating confidence-dependent regret
+==========================================================================================
+Confidence-stratified analysis: 100%
+ 18/18 [00:00<00:00, 282.47comparison/s]
+
+D. CONFIDENCE-DEPENDENT REGRET
+    cohort   probability_model rule confidence  checkpoints  weighted_exposure_pct  switches  expected_improved  expected_worsened  regret_contribution  observed_contribution
+later_test Logistic_calibrated   H2     50-55%          175                3.99801        49                 25                 24              0.00302                0.07839
+later_test Logistic_calibrated   H2     55-60%          192                4.37285        53                 19                 34              0.04938                0.21680
+later_test Logistic_calibrated   H2     60-70%          321                7.38222        76                 36                 40              0.05780                0.49372
+later_test Logistic_calibrated   H2     70-80%          402                9.15451        66                 10                 56              0.44363                0.28671
+later_test Logistic_calibrated   H2     80-90%          507               11.98620        45                  6                 39              0.49529                0.39640
+later_test Logistic_calibrated   H2    90-100%         2213               63.10621        21                  1                 20              0.46233                0.52276
+later_test Logistic_calibrated   H4     50-55%          175                3.99801        36                 13                 23              0.00668               -0.01617
+later_test Logistic_calibrated   H4     55-60%          192                4.37285        22                 12                 10             -0.00545               -0.02447
+later_test Logistic_calibrated   H4     60-70%          321                7.38222        45                 23                 22             -0.00615               -0.02713
+later_test Logistic_calibrated   H4     70-80%          402                9.15451        41                 18                 23              0.05470               -0.15365
+later_test Logistic_calibrated   H4     80-90%          507               11.98620        13                  5                  8              0.04861                0.05924
+later_test Logistic_calibrated   H4    90-100%         2213               63.10621         0                  0                  0              0.00000                0.00000
+Completed: Competitive confidence analysis | 0.07 seconds
+
+==========================================================================================
+STAGE 10/12 — Testing sensitivity to probability estimation errors
+==========================================================================================
+Probability perturbation analysis: 100%
+ 8/8 [00:00<00:00, 168.57comparison/s]
+
+E. PROBABILITY ESTIMATION STRESS TESTS
+    cohort   probability_model rule  epsilon  original_difference  minimum_difference  maximum_difference  direction_robust
+later_test Logistic_calibrated   H1     0.02             1.662659            1.423108            1.901753              True
+later_test Logistic_calibrated   H1     0.05             1.662659            1.063781            2.249222              True
+later_test Logistic_calibrated   H1     0.10             1.662659            0.466549            2.803957              True
+later_test Logistic_calibrated   H2     0.02             1.511453            1.279078            1.743225              True
+later_test Logistic_calibrated   H2     0.05             1.511453            0.930517            2.080167              True
+later_test Logistic_calibrated   H2     0.10             1.511453            0.351227            2.621867              True
+later_test Logistic_calibrated   H4     0.02             0.098386           -0.000573            0.197345             False
+later_test Logistic_calibrated   H4     0.05             0.098386           -0.149011            0.345783             False
+later_test Logistic_calibrated   H4     0.10             0.098386           -0.396408            0.593180             False
+
+These are deterministic sensitivity bounds.
+They are not confidence intervals.
+Completed: Probability sensitivity analysis | 0.06 seconds
+
+==========================================================================================
+STAGE 11/12 — Comparing logistic and gradient-boosting conclusions
+==========================================================================================
+Comparing probability benchmarks: 100%
+ 9/9 [00:00<00:00, 49.74rule/s]
+
+F. AGREEMENT BETWEEN PROBABILITY BENCHMARKS
+    cohort rule          subgroup  checkpoints  matches  mean_absolute_probability_gap  preferred_winner_agreement_pct  regret_direction_agreement_pct  logistic_regret_difference  gradient_regret_difference
+later_test   H2               all         3810      763                        0.03679                        95.63967                        99.01275                     1.51145                     1.39993
+later_test   H2 changed_decisions          310      188                        0.07715                        86.16361                        86.43244                    20.77155                    19.23893
+later_test   H2      within_1_run          232      155                        0.08003                        83.90332                        88.24661                     8.49117                     6.92862
+later_test   H2     within_5_runs          755      310                        0.07937                        85.19353                        94.51190                     6.09081                     5.37046
+later_test   H4               all         3810      763                        0.03679                        95.63967                        99.43383                     0.09839                     0.04292
+later_test   H4 changed_decisions          157      124                        0.07707                        84.97153                        84.28517                     2.73085                     1.19133
+later_test   H4      within_1_run          232      155                        0.08003                        83.90332                        93.01537                     1.12231                     0.32135
+later_test   H4     within_5_runs          755      310                        0.07937                        85.19353                        96.77184                     0.41211                     0.10702
+
+Original Part 16A numerical checks
+H1 | Switches: 321 | Affected: 196 | Observed delta: 1.958019 | VERIFIED
+H2 | Switches: 310 | Affected: 188 | Observed delta: 1.994774 | VERIFIED
+H4 | Switches: 157 | Affected: 124 | Observed delta: -0.162177 | VERIFIED
+Completed: Benchmark agreement and numerical checks | 0.22 seconds
+
+==========================================================================================
+STAGE 12/12 — Generating final research outputs
+==========================================================================================
+
+==========================================================================================
+G. WOMEN'S AND MEN'S EXPECTED REGRET COMPARISONS
+==========================================================================================
+   group rule  switches  affected_matches  expected_improvements  expected_deteriorations  expected_benefit  expected_harm  expected_regret_delta  observed_loss_delta
+balanced   H1       321               196                     98                      223          0.372413       2.035072               1.662659             1.958019
+  female   H1       149                90                     45                      104          0.319176       1.902856               1.583680             2.040059
+    male   H1       172               106                     53                      119          0.425650       2.167289               1.741639             1.875978
+balanced   H2       310               188                     97                      213          0.378306       1.889759               1.511453             1.994774
+  female   H2       156                92                     47                      109          0.341185       2.096626               1.755441             2.317013
+    male   H2       154                96                     50                      104          0.415427       1.682892               1.267465             1.672535
+balanced   H4       157               124                     71                       86          0.317070       0.415456               0.098386            -0.162177
+  female   H4        81                60                     40                       41          0.397702       0.432752               0.035050            -0.054402
+    male   H4        76                64                     31                       45          0.236438       0.398160               0.161722            -0.269953
+
+==========================================================================================
+H. EXTERNAL FRANCHISE REGRET ANALYSIS
+==========================================================================================
+   group  switches  affected_matches  expected_benefit  expected_harm  expected_regret_delta  observed_loss_delta
+balanced       138               110          0.673730       0.605379              -0.068351             0.077670
+  female        52                41          0.581664       0.799484               0.217819            -0.170083
+    male        86                69          0.765795       0.411273              -0.354521             0.325423
+     bbl        35                26          0.522039       0.486969              -0.035070             0.925926
+     ipl        51                43          1.009551       0.335578              -0.673973            -0.275081
+     wbb        37                30          0.900540       0.539853              -0.360687             0.114379
+     wpl        15                11          0.262788       1.059114               0.796326            -0.454545
+Completed: Final research export | 0.01 seconds
+Generating output fingerprints: 100%
+ 12/12 [00:00<00:00, 227.71file/s]
+
+==========================================================================================
+PART 16C COMPLETED SUCCESSFULLY
+==========================================================================================
+Resource models retrained: 0
+Probability models retrained: 0
+Probability benchmarks: 4
+Expected regret identities verified: TRUE
+Boundary decomposition verified: TRUE
+Prior numerical results verified: TRUE
+Performance rows: 192
+Paired comparison rows: 140
+Country-dyadic comparisons: 42
+Boundary analysis rows: 108
+Confidence analysis rows: 108
+Calibration sensitivity rows: 56
+Probability stress-test rows: 24
+Checkpoint evidence rows: 74204
+
+==========================================================================================
+FINAL SUMMARY — SEND THIS FOR SCIENTIFIC INTERPRETATION
+==========================================================================================
+
+--------------------------------------------------------------------------------
+Probability benchmark: Logistic_calibrated
+--------------------------------------------------------------------------------
+Proportional | Expected delta: 1.098953 | Observed delta: 0.503397 | Expected better: 121 | Expected worse: 272
+H0 | Expected delta: 1.408064 | Observed delta: 1.3168 | Expected better: 104 | Expected worse: 196
+H1 | Expected delta: 1.662659 | Observed delta: 1.958019 | Expected better: 98 | Expected worse: 223
+H2 | Expected delta: 1.511453 | Observed delta: 1.994774 | Expected better: 97 | Expected worse: 213
+H3 | Expected delta: 1.505742 | Observed delta: 1.984993 | Expected better: 97 | Expected worse: 214
+H4 | Expected delta: 0.098386 | Observed delta: -0.162177 | Expected better: 71 | Expected worse: 86
+
+--------------------------------------------------------------------------------
+Probability benchmark: GradientBoosting_calibrated
+--------------------------------------------------------------------------------
+Proportional | Expected delta: 1.254931 | Observed delta: 0.503397 | Expected better: 125 | Expected worse: 268
+H0 | Expected delta: 1.303823 | Observed delta: 1.3168 | Expected better: 98 | Expected worse: 202
+H1 | Expected delta: 1.496338 | Observed delta: 1.958019 | Expected better: 102 | Expected worse: 219
+H2 | Expected delta: 1.399931 | Observed delta: 1.994774 | Expected better: 103 | Expected worse: 207
+H3 | Expected delta: 1.394219 | Observed delta: 1.984993 | Expected better: 103 | Expected worse: 208
+H4 | Expected delta: 0.042921 | Observed delta: -0.162177 | Expected better: 77 | Expected worse: 80
+
+--------------------------------------------------------------------------------
+Probability benchmark: Logistic
+--------------------------------------------------------------------------------
+Proportional | Expected delta: 0.979669 | Observed delta: 0.503397 | Expected better: 134 | Expected worse: 259
+H0 | Expected delta: 1.378016 | Observed delta: 1.3168 | Expected better: 104 | Expected worse: 196
+H1 | Expected delta: 1.691816 | Observed delta: 1.958019 | Expected better: 97 | Expected worse: 224
+H2 | Expected delta: 1.544849 | Observed delta: 1.994774 | Expected better: 95 | Expected worse: 215
+H3 | Expected delta: 1.539657 | Observed delta: 1.984993 | Expected better: 95 | Expected worse: 216
+H4 | Expected delta: 0.095886 | Observed delta: -0.162177 | Expected better: 74 | Expected worse: 83
+
+--------------------------------------------------------------------------------
+Probability benchmark: GradientBoosting
+--------------------------------------------------------------------------------
+Proportional | Expected delta: 1.278618 | Observed delta: 0.503397 | Expected better: 125 | Expected worse: 268
+H0 | Expected delta: 1.374342 | Observed delta: 1.3168 | Expected better: 98 | Expected worse: 202
+H1 | Expected delta: 1.639326 | Observed delta: 1.958019 | Expected better: 101 | Expected worse: 220
+H2 | Expected delta: 1.536676 | Observed delta: 1.994774 | Expected better: 103 | Expected worse: 207
+H3 | Expected delta: 1.531974 | Observed delta: 1.984993 | Expected better: 103 | Expected worse: 208
+H4 | Expected delta: 0.042592 | Observed delta: -0.162177 | Expected better: 76 | Expected worse: 81
+
+==========================================================================================
+PRIMARY PROBABILITY MODEL — H2 AND H4
+==========================================================================================
+
+ H2 versus Public
+Expected regret difference: 1.511453
+Conditional 95% interval: 1.074077 to 1.948828
+Observed loss difference: 1.994774
+Observed minus expected: 0.483321
+Residual interval: -0.288699 to 1.255342
+
+ H4 versus Public
+Expected regret difference: 0.098386
+Conditional 95% interval: -0.067048 to 0.26382
+Observed loss difference: -0.162177
+Observed minus expected: -0.260563
+Residual interval: -0.773515 to 0.252388
+
+==========================================================================================
+INDIVIDUAL OUTPUT FILES
+==========================================================================================
+Output directory: /kaggle/working/Part16C_ruevo22p
+Total execution time: 9.11 seconds
+01_expected_regret_performance.csv | 28.42 KB
+/kaggle/working/Part16C_ruevo22p/01_expected_regret_performance.csv
+02_paired_regret_comparisons.csv | 18.49 KB
+/kaggle/working/Part16C_ruevo22p/02_paired_regret_comparisons.csv
+03_checkpoint_regret_audit.csv | 13568.14 KB
+/kaggle/working/Part16C_ruevo22p/03_checkpoint_regret_audit.csv
+04_country_dyadic_intervals.csv | 7.58 KB
+/kaggle/working/Part16C_ruevo22p/04_country_dyadic_intervals.csv
+05_boundary_regret.csv | 14.06 KB
+/kaggle/working/Part16C_ruevo22p/05_boundary_regret.csv
+06_competitive_confidence.csv | 11.52 KB
+/kaggle/working/Part16C_ruevo22p/06_competitive_confidence.csv
+07_probability_shift_sensitivity.csv | 4.47 KB
+/kaggle/working/Part16C_ruevo22p/07_probability_shift_sensitivity.csv
+08_probability_stress_bounds.csv | 2.31 KB
+/kaggle/working/Part16C_ruevo22p/08_probability_stress_bounds.csv
+09_probability_model_agreement.csv | 4.11 KB
+/kaggle/working/Part16C_ruevo22p/09_probability_model_agreement.csv
+10_manifest.json | 1.9 KB
+/kaggle/working/Part16C_ruevo22p/10_manifest.json
+11_execution_times.csv | 0.54 KB
+/kaggle/working/Part16C_ruevo22p/11_execution_times.csv
+README.txt | 1.44 KB
+/kaggle/working/Part16C_ruevo22p/README.txt
+SHA256SUMS.txt | 1.11 KB
+/kaggle/working/Part16C_ruevo22p/SHA256SUMS.txt
+
+No ZIP archive created.
+All previous models preserved.
+READY FOR SCIENTIFIC INTERPRETATION AND PART 16D.
+==========================================================================================

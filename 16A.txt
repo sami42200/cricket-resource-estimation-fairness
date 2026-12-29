@@ -1,0 +1,454 @@
+==========================================================================================
+PART 16A — DECISION-BOUNDARY EXPOSURE AND DECISION STABILITY
+==========================================================================================
+
+Searching for saved predictions and frozen models...
+Candidate datasets: 8
+Verified H4 model copies: 5
+
+Checking source: /kaggle/working/Part13A_fr6qf44n/later_states.csv
+
+Original public loss: 12.373672
+H1 | Switches: 321 | Affected matches: 196 | Delta: 1.958019 | VERIFIED
+H2 | Switches: 310 | Affected matches: 188 | Delta: 1.994774 | VERIFIED
+H4 | Switches: 157 | Affected matches: 124 | Delta: -0.162177 | VERIFIED
+
+==========================================================================================
+VERIFIED RESEARCH DATASET
+==========================================================================================
+Source: /kaggle/working/Part13A_fr6qf44n/later_states.csv
+Data SHA256: b1ec6bf338de8b2954f120624f57b6946e6ce3903b6ba139eabe4ac717c3c6bd
+H4 SHA256: a08419c99fec78c619423b8271499c91a00ca1895c79af46fb4639043fe6593e
+Eligible matches: 763
+Eligible checkpoints: 3810
+Models: ['Proportional', 'H0', 'H1', 'H2', 'H3', 'H4']
+
+Checkpoint counts by competition
+checkpoint_over    5    8   10   12   15   18   All
+gender                                             
+female           337  320  306  291  257  187  1698
+male             426  404  382  361  309  230  2112
+All              763  724  688  652  566  417  3810
+
+No models retrained.
+No earlier experiments repeated.
+
+Country nodes: 105
+Unique country pairs: 414
+
+==========================================================================================
+STARTING DECISION-BOUNDARY ANALYSIS
+==========================================================================================
+
+Processing: Proportional versus Public
+
+Processing: H0 versus Public
+
+Processing: H1 versus Public
+
+Processing: H2 versus Public
+
+Processing: H3 versus Public
+
+Processing: H4 versus Public
+
+Processing: H2 versus H1
+
+==========================================================================================
+A. PRIMARY BALANCED DECISION RESULTS
+==========================================================================================
+Positive net loss differences favour the reference rule.
+Negative net loss differences favour the candidate rule.
+
+   candidate reference  switches  affected  affected_pct  winner_flips  tie_changes  improved  worsened  neutral_switches  benefit_pp  harm_pp  net_contribution_pp      low    high
+Proportional    Public       393       212      27.78506           255          138       182       209                 2     3.43526  3.93866              0.50340 -0.86352 1.87032
+          H0    Public       300       190      24.90170           179          121       124       173                 3     2.15325  3.47005              1.31680  0.45740 2.17621
+          H1    Public       321       196      25.68807           194          127       118       200                 3     2.01739  3.97540              1.95802  0.95876 2.95727
+          H2    Public       310       188      24.63958           190          120       108       199                 3     1.90828  3.90306              1.99477  0.97166 3.01789
+          H3    Public       311       188      24.63958           188          123       108       200                 3     1.90828  3.89327              1.98499  0.96773 3.00226
+          H4    Public       157       124      16.25164            62           95        89        68                 0     1.33209  1.16991             -0.16218 -0.62815 0.30379
+          H2        H1        61        55       7.20839            14           47        27        34                 0     0.43722  0.47398              0.03676 -0.24349 0.31700
+
+==========================================================================================
+B. H2 AND H4 VERSUS PUBLIC — PUBLIC DECISION BOUNDARY
+==========================================================================================
+candidate   band  stops  matches  exposure_pct  switches  winner_flips  tie_changes  improved  worsened  weighted_switch_pct  benefit_pp  harm_pp  net_contribution_pp  within_band_delta_pp
+       H2    0-1    232      155       5.42155       151            63           88        62        88             65.86488     0.98550  1.54188              0.55638              10.26238
+       H2   >1-3    263      176       6.09073        77            60           17        29        47             29.20916     0.57219  0.98615              0.41396               6.79649
+       H2   >3-5    260      189       6.02607        45            37            8        12        32             17.13154     0.24245  0.67946              0.43701               7.25197
+       H2  >5-10    579      328      13.70616        28            24            4         4        24              4.92356     0.08858  0.53022              0.44164               3.22223
+       H2 >10-20    951      485      24.00208         9             6            3         1         8              0.91416     0.01956  0.16535              0.14578               0.60738
+       H2    >20   1525      499      44.75341         0             0            0         0         0              0.00000     0.00000  0.00000              0.00000               0.00000
+       H4    0-1    232      155       5.42155       113            39           74        72        41             47.79538     1.04203  0.68867             -0.35336              -6.51771
+       H4   >1-3    263      176       6.09073        36            20           16        15        21             13.54952     0.26792  0.37576              0.10785               1.77065
+       H4   >3-5    260      189       6.02607         5             2            3         1         4              2.03094     0.01236  0.07356              0.06119               1.01547
+       H4  >5-10    579      328      13.70616         3             1            2         1         2              0.46586     0.00978  0.03193              0.02214               0.16157
+       H4 >10-20    951      485      24.00208         0             0            0         0         0              0.00000     0.00000  0.00000              0.00000               0.00000
+       H4    >20   1525      499      44.75341         0             0            0         0         0              0.00000     0.00000  0.00000              0.00000               0.00000
+
+==========================================================================================
+C. SYMMETRIC MIDPOINT BOUNDARY ANALYSIS
+==========================================================================================
+candidate   band  stops  exposure_pct  switches  winner_flips  tie_changes  weighted_switch_pct  benefit_pp  harm_pp  net_contribution_pp
+       H2    0-1    160       3.62579       154            98           56             96.47792     0.98279  1.82530              0.84250
+       H2   >1-3    223       5.28348        97            63           34             44.65733     0.54528  1.43740              0.89212
+       H2   >3-5    265       6.17355        42            24           18             16.41136     0.30934  0.45227              0.14293
+       H2  >5-10    533      12.56851        17             5           12              3.22903     0.07086  0.18808              0.11722
+       H2 >10-20    917      23.07006         0             0            0              0.00000     0.00000  0.00000              0.00000
+       H2    >20   1712      49.27861         0             0            0              0.00000     0.00000  0.00000              0.00000
+       H4    0-1    201       4.71896       125            55           70             61.16370     1.13600  0.92898             -0.20702
+       H4   >1-3    260       5.99707        32             7           25             11.94687     0.19609  0.24094              0.04484
+       H4   >3-5    274       6.42843         0             0            0              0.00000     0.00000  0.00000              0.00000
+       H4  >5-10    558      13.21536         0             0            0              0.00000     0.00000  0.00000              0.00000
+       H4 >10-20    967      24.28978         0             0            0              0.00000     0.00000  0.00000              0.00000
+       H4    >20   1550      45.35040         0             0            0              0.00000     0.00000  0.00000              0.00000
+
+==========================================================================================
+D. CUMULATIVE DECISION-SWITCH CONCENTRATION
+==========================================================================================
+candidate  within_runs  stops  exposure_pct  switches  share_of_switches_pct  winner_flips  tie_changes  improved  worsened  net_contribution_pp
+       H2            1    232       5.42155       151               48.70968            63           88        62        88              0.55638
+       H2            3    495      11.51228       228               73.54839           123          105        91       135              0.97034
+       H2            5    755      17.53835       273               88.06452           160          113       103       167              1.40734
+       H2           10   1334      31.24451       301               97.09677           184          117       107       191              1.84899
+       H2           20   2285      55.24659       310              100.00000           190          120       108       199              1.99477
+       H4            1    232       5.42155       113               71.97452            39           74        72        41             -0.35336
+       H4            3    495      11.51228       149               94.90446            59           90        87        62             -0.24552
+       H4            5    755      17.53835       154               98.08917            61           93        88        66             -0.18432
+       H4           10   1334      31.24451       157              100.00000            62           95        89        68             -0.16218
+       H4           20   2285      55.24659       157              100.00000            62           95        89        68             -0.16218
+
+==========================================================================================
+E. WITHIN FIVE RUNS OF PAR — ALL MODELS
+==========================================================================================
+   candidate distance  stops  exposure_pct  switches  share_of_switches_pct  weighted_switch_pct  net_contribution_pp
+Proportional   public    755       17.5384       336                85.4962              43.9464               0.2450
+Proportional midpoint    751       17.5379       387                98.4733              50.6496               0.4053
+          H0   public    755       17.5384       266                88.6667              35.9495               0.8809
+          H0 midpoint    666       15.5948       283                94.3333              43.1644               1.3403
+          H1   public    755       17.5384       280                87.2274              37.4483               1.4042
+          H1 midpoint    640       14.9316       300                93.4579              47.3126               1.8770
+          H2   public    755       17.5384       273                88.0645              36.3906               1.4073
+          H2 midpoint    648       15.0828       293                94.5161              45.5532               1.8776
+          H3   public    755       17.5384       274                88.1029              36.5244               1.4093
+          H3 midpoint    650       15.1766       295                94.8553              45.5554               1.8482
+          H4   public    755       17.5384       154                98.0892              20.1781              -0.1843
+          H4 midpoint    735       17.1445       157               100.0000              21.0141              -0.1622
+
+==========================================================================================
+F. COMPETITION-SPECIFIC RESULTS
+==========================================================================================
+candidate    group  stops  switches  affected  affected_pct  winner_flips  tie_changes  improved  worsened  net_contribution_pp      low    high
+       H1 balanced   3810       321       196      25.68807           194          127       118       200              1.95802  0.95876 2.95727
+       H1   female   1698       149        90      26.70623            86           63        56        92              2.04006  1.09385 2.98627
+       H1     male   2112       172       106      24.88263           108           64        62       108              1.87598  0.51507 3.23689
+       H2 balanced   3810       310       188      24.63958           190          120       108       199              1.99477  0.97166 3.01789
+       H2   female   1698       156        92      27.29970            95           61        56        99              2.31701  1.21637 3.41765
+       H2     male   2112       154        96      22.53521            95           59        52       100              1.67254  0.38098 2.96409
+       H4 balanced   3810       157       124      16.25164            62           95        89        68             -0.16218 -0.62815 0.30379
+       H4   female   1698        81        60      17.80415            34           47        43        38             -0.05440 -0.71822 0.60942
+       H4     male   2112        76        64      15.02347            28           48        46        30             -0.26995 -0.76932 0.22942
+
+==========================================================================================
+G. MATCH-LEVEL STABILITY AND CONDITIONAL BENEFIT
+==========================================================================================
+Positive affected_mean_benefit_pp indicates improved agreement.
+
+candidate    group  affected  net_better_matches  net_worse_matches  net_neutral_matches  affected_mean_benefit_pp
+       H1 balanced       196                  66                121                    9                  -7.59086
+       H1   female        90                  33                 55                    2                  -7.63889
+       H1     male       106                  33                 66                    7                  -7.53931
+       H2 balanced       188                  60                118                   10                  -8.00553
+       H2   female        92                  32                 56                    4                  -8.48732
+       H2     male        96                  28                 62                    6                  -7.42188
+       H4 balanced       124                  65                 56                    3                   0.98805
+       H4   female        60                  30                 29                    1                   0.30556
+       H4     male        64                  35                 27                    2                   1.79688
+
+==========================================================================================
+H. OVER-BY-DISTANCE SWITCH COUNTS
+==========================================================================================
+
+ H2 versus Public
+band  0-1  >1-3  >3-5  >5-10  >10-20  >20
+over                                     
+5      44    16    10      8       3    0
+8      29    14     5      7       4    0
+10     20    14    21      5       1    0
+12     24    16     7      5       1    0
+15     21    10     1      2       0    0
+18     13     7     1      1       0    0
+
+Conditional weighted switch percentage
+band     0-1    >1-3    >3-5  >5-10  >10-20  >20
+over                                            
+5     69.505  24.358  16.132  6.555   0.952  0.0
+8     59.682  30.123  12.199  5.583   2.267  0.0
+10    70.543  33.069  32.908  5.798   0.602  0.0
+12    65.634  38.236  22.107  4.821   0.642  0.0
+15    66.707  30.810   3.097  2.230   0.000  0.0
+18    60.260  20.349   2.986  1.490   0.000  0.0
+
+ H4 versus Public
+band  0-1  >1-3  >3-5  >5-10  >10-20  >20
+over                                     
+5      31    13     1      0       0    0
+8      31     9     1      0       0    0
+10      3     0     0      0       0    0
+12     21     7     3      3       0    0
+15     21     7     0      0       0    0
+18      6     0     0      0       0    0
+
+Conditional weighted switch percentage
+band     0-1    >1-3   >3-5  >5-10  >10-20  >20
+over                                           
+5     45.190  18.156  1.639  0.000     0.0  0.0
+8     65.829  19.622  2.667  0.000     0.0  0.0
+10     9.774   0.000  0.000  0.000     0.0  0.0
+12    55.609  16.337  9.486  2.846     0.0  0.0
+15    65.310  22.645  0.000  0.000     0.0  0.0
+18    27.565   0.000  0.000  0.000     0.0  0.0
+
+==========================================================================================
+I. DIRECTIONAL DECISION TRANSITIONS
+==========================================================================================
+0.0 = defending win
+0.5 = tie
+1.0 = chasing win
+
+ H2 versus Public
+ reference_decision  candidate_decision  completed_result  stops  weight_pct
+                0.0                 0.5               0.0     22    0.487188
+                0.0                 0.5               1.0     10    0.221449
+                0.0                 1.0               0.0     79    1.781553
+                0.0                 1.0               0.5      1    0.024728
+                0.0                 1.0               1.0     36    0.790576
+                0.5                 0.0               0.0     15    0.371477
+                0.5                 0.0               1.0     11    0.268839
+                0.5                 1.0               0.0     26    0.577172
+                0.5                 1.0               0.5      1    0.024728
+                0.5                 1.0               1.0     20    0.470946
+                1.0                 0.0               0.0     23    0.546645
+                1.0                 0.0               0.5      2    0.039124
+                1.0                 0.0               1.0     49    1.291196
+                1.0                 0.5               0.0      4    0.078247
+                1.0                 0.5               1.0     11    0.302686
+
+ H4 versus Public
+ reference_decision  candidate_decision  completed_result  stops  weight_pct
+                0.0                 0.5               0.0      8    0.187492
+                0.0                 0.5               1.0      9    0.216724
+                0.0                 1.0               0.0     21    0.477958
+                0.0                 1.0               1.0     12    0.265739
+                0.5                 0.0               0.0     22    0.489846
+                0.5                 0.0               0.5      1    0.024728
+                0.5                 0.0               1.0      9    0.224769
+                0.5                 1.0               0.0      8    0.186017
+                0.5                 1.0               1.0     12    0.265518
+                1.0                 0.0               0.0     17    0.383992
+                1.0                 0.0               1.0     12    0.273564
+                1.0                 0.5               0.0     16    0.373068
+                1.0                 0.5               0.5      1    0.019562
+                1.0                 0.5               1.0      9    0.213775
+
+==========================================================================================
+J. BOUNDARY EXPOSURE DIAGNOSTICS
+==========================================================================================
+candidate  within_runs  inside_stops  outside_stops  inside_switches  outside_switches  inside_raw_switch_pct  outside_raw_switch_pct  raw_rate_ratio
+       H2            1           232           3578              151               159                65.0862                  4.4438         14.6464
+       H2            3           495           3315              228                82                46.0606                  2.4736         18.6208
+       H2            5           755           3055              273                37                36.1589                  1.2111         29.8556
+       H2           10          1334           2476              301                 9                22.5637                  0.3635         62.0753
+       H2           20          2285           1525              310                 0                13.5667                  0.0000             NaN
+       H4            1           232           3578              113                44                48.7069                  1.2297         39.6076
+       H4            3           495           3315              149                 8                30.1010                  0.2413        124.7311
+       H4            5           755           3055              154                 3                20.3974                  0.0982        207.7130
+       H4           10          1334           2476              157                 0                11.7691                  0.0000             NaN
+       H4           20          2285           1525              157                 0                 6.8709                  0.0000             NaN
+
+Rate ratios are descriptive. An undefined ratio is reported when the outside rate is zero.
+
+==========================================================================================
+K. ORIGINAL H2 VERSUS H1 DECISION-BOUNDARY ANALYSIS
+==========================================================================================
+  band  stops  switches  improved  worsened  winner_flips  tie_changes  benefit_pp  harm_pp  net_contribution_pp
+   0-1    131        52        24        28            14           38     0.40103  0.40754              0.00651
+  >1-3    212         9         3         6             0            9     0.03619  0.06643              0.03025
+  >3-5    211         0         0         0             0            0     0.00000  0.00000              0.00000
+ >5-10    529         0         0         0             0            0     0.00000  0.00000              0.00000
+>10-20    860         0         0         0             0            0     0.00000  0.00000              0.00000
+   >20   1867         0         0         0             0            0     0.00000  0.00000              0.00000
+Saved: 01_performance_summary.csv | Rows: 21
+Saved: 02_decision_boundary_bands.csv | Rows: 252
+Saved: 03_cumulative_exposure.csv | Rows: 210
+Saved: 04_over_distance_heatmap.csv | Rows: 1512
+Saved: 05_decision_transitions.csv | Rows: 439
+Saved: 06_match_level_changes.csv | Rows: 5341
+Saved: 07_checkpoint_level_audit.csv | Rows: 26670
+Saved: 08_boundary_concentration.csv | Rows: 180
+
+==========================================================================================
+FINAL PART 16A CONSISTENCY AUDIT
+==========================================================================================
+Eligible international T20 matches: 763
+Eligible checkpoints: 3810
+Women's matches: 337
+Men's matches: 426
+Comparisons: 7
+Country nodes: 105
+Country pairs: 414
+Performance summary rows: 21
+Decision-boundary rows: 252
+Cumulative exposure rows: 210
+Over-by-distance rows: 1512
+Transition rows: 439
+Match-level evidence rows: 5341
+Checkpoint evidence rows: 26670
+Boundary concentration rows: 180
+H4 available: True
+Previous models retrained: 0
+Original experiments repeated: 0
+Boundary identity verified: True
+Switch decomposition verified: True
+Weighted loss decomposition verified: True
+Match-level decomposition verified: True
+Exposure reconciliation verified: True
+CSV tables exported: 8
+
+==========================================================================================
+FINAL RESEARCH SUMMARY — SEND THIS OUTPUT FOR INTERPRETATION
+==========================================================================================
+
+---------------------------------------------------------------------------
+H1 VERSUS PUBLIC
+---------------------------------------------------------------------------
+Changed checkpoints: 321
+Affected matches: 196
+Affected percentage: 25.6881
+Outright winner reversals: 194
+Tie-related changes: 127
+Improved decisions: 118
+Deteriorated decisions: 200
+Neutral decision changes: 3
+Net better matches: 66
+Net worse matches: 121
+Net neutral matches: 9
+Benefit contribution: 2.017386
+Harm contribution: 3.975405
+Net loss difference: 1.958019
+95% country-dyadic interval: 0.958763 to 2.957274
+Mean benefit per affected match: -7.590859
+
+Boundary definition: public
+Within 1 runs | Exposure: 5.422 % | Switches: 151 | Share of switches: 47.04 % | Net contribution: 0.45599
+Within 3 runs | Exposure: 11.512 % | Switches: 231 | Share of switches: 71.963 % | Net contribution: 0.90855
+Within 5 runs | Exposure: 17.538 % | Switches: 280 | Share of switches: 87.227 % | Net contribution: 1.40425
+Within 10 runs | Exposure: 31.245 % | Switches: 313 | Share of switches: 97.508 % | Net contribution: 1.82257
+Within 20 runs | Exposure: 55.247 % | Switches: 321 | Share of switches: 100.0 % | Net contribution: 1.95802
+
+Boundary definition: midpoint
+Within 1 runs | Exposure: 3.738 % | Switches: 155 | Share of switches: 48.287 % | Net contribution: 0.85047
+Within 3 runs | Exposure: 9.24 % | Switches: 273 | Share of switches: 85.047 % | Net contribution: 1.6505
+Within 5 runs | Exposure: 14.932 % | Switches: 300 | Share of switches: 93.458 % | Net contribution: 1.877
+Within 10 runs | Exposure: 27.826 % | Switches: 320 | Share of switches: 99.688 % | Net contribution: 1.93846
+Within 20 runs | Exposure: 50.882 % | Switches: 321 | Share of switches: 100.0 % | Net contribution: 1.95802
+
+---------------------------------------------------------------------------
+H2 VERSUS PUBLIC
+---------------------------------------------------------------------------
+Changed checkpoints: 310
+Affected matches: 188
+Affected percentage: 24.6396
+Outright winner reversals: 190
+Tie-related changes: 120
+Improved decisions: 108
+Deteriorated decisions: 199
+Neutral decision changes: 3
+Net better matches: 60
+Net worse matches: 118
+Net neutral matches: 10
+Benefit contribution: 1.908281
+Harm contribution: 3.903055
+Net loss difference: 1.994774
+95% country-dyadic interval: 0.971655 to 3.017893
+Mean benefit per affected match: -8.005528
+
+Boundary definition: public
+Within 1 runs | Exposure: 5.422 % | Switches: 151 | Share of switches: 48.71 % | Net contribution: 0.55638
+Within 3 runs | Exposure: 11.512 % | Switches: 228 | Share of switches: 73.548 % | Net contribution: 0.97034
+Within 5 runs | Exposure: 17.538 % | Switches: 273 | Share of switches: 88.065 % | Net contribution: 1.40734
+Within 10 runs | Exposure: 31.245 % | Switches: 301 | Share of switches: 97.097 % | Net contribution: 1.84899
+Within 20 runs | Exposure: 55.247 % | Switches: 310 | Share of switches: 100.0 % | Net contribution: 1.99477
+
+Boundary definition: midpoint
+Within 1 runs | Exposure: 3.626 % | Switches: 154 | Share of switches: 49.677 % | Net contribution: 0.8425
+Within 3 runs | Exposure: 8.909 % | Switches: 251 | Share of switches: 80.968 % | Net contribution: 1.73463
+Within 5 runs | Exposure: 15.083 % | Switches: 293 | Share of switches: 94.516 % | Net contribution: 1.87755
+Within 10 runs | Exposure: 27.651 % | Switches: 310 | Share of switches: 100.0 % | Net contribution: 1.99477
+Within 20 runs | Exposure: 50.721 % | Switches: 310 | Share of switches: 100.0 % | Net contribution: 1.99477
+
+---------------------------------------------------------------------------
+H4 VERSUS PUBLIC
+---------------------------------------------------------------------------
+Changed checkpoints: 157
+Affected matches: 124
+Affected percentage: 16.2516
+Outright winner reversals: 62
+Tie-related changes: 95
+Improved decisions: 89
+Deteriorated decisions: 68
+Neutral decision changes: 0
+Net better matches: 65
+Net worse matches: 56
+Net neutral matches: 3
+Benefit contribution: 1.33209
+Harm contribution: 1.169913
+Net loss difference: -0.162177
+95% country-dyadic interval: -0.628148 to 0.303793
+Mean benefit per affected match: 0.988054
+
+Boundary definition: public
+Within 1 runs | Exposure: 5.422 % | Switches: 113 | Share of switches: 71.975 % | Net contribution: -0.35336
+Within 3 runs | Exposure: 11.512 % | Switches: 149 | Share of switches: 94.904 % | Net contribution: -0.24552
+Within 5 runs | Exposure: 17.538 % | Switches: 154 | Share of switches: 98.089 % | Net contribution: -0.18432
+Within 10 runs | Exposure: 31.245 % | Switches: 157 | Share of switches: 100.0 % | Net contribution: -0.16218
+Within 20 runs | Exposure: 55.247 % | Switches: 157 | Share of switches: 100.0 % | Net contribution: -0.16218
+
+Boundary definition: midpoint
+Within 1 runs | Exposure: 4.719 % | Switches: 125 | Share of switches: 79.618 % | Net contribution: -0.20702
+Within 3 runs | Exposure: 10.716 % | Switches: 157 | Share of switches: 100.0 % | Net contribution: -0.16218
+Within 5 runs | Exposure: 17.144 % | Switches: 157 | Share of switches: 100.0 % | Net contribution: -0.16218
+Within 10 runs | Exposure: 30.36 % | Switches: 157 | Share of switches: 100.0 % | Net contribution: -0.16218
+Within 20 runs | Exposure: 54.65 % | Switches: 157 | Share of switches: 100.0 % | Net contribution: -0.16218
+
+==========================================================================================
+PART 16A COMPLETED SUCCESSFULLY
+==========================================================================================
+Output directory: /kaggle/working/Part16A_stjky0sq
+
+Individual research files:
+01_performance_summary.csv | 4.11 KB
+/kaggle/working/Part16A_stjky0sq/01_performance_summary.csv
+02_decision_boundary_bands.csv | 30.71 KB
+/kaggle/working/Part16A_stjky0sq/02_decision_boundary_bands.csv
+03_cumulative_exposure.csv | 31.41 KB
+/kaggle/working/Part16A_stjky0sq/03_cumulative_exposure.csv
+04_over_distance_heatmap.csv | 164.63 KB
+/kaggle/working/Part16A_stjky0sq/04_over_distance_heatmap.csv
+05_decision_transitions.csv | 17.7 KB
+/kaggle/working/Part16A_stjky0sq/05_decision_transitions.csv
+06_match_level_changes.csv | 293.55 KB
+/kaggle/working/Part16A_stjky0sq/06_match_level_changes.csv
+07_checkpoint_level_audit.csv | 3280.33 KB
+/kaggle/working/Part16A_stjky0sq/07_checkpoint_level_audit.csv
+08_boundary_concentration.csv | 13.58 KB
+/kaggle/working/Part16A_stjky0sq/08_boundary_concentration.csv
+README.txt | 2.67 KB
+/kaggle/working/Part16A_stjky0sq/README.txt
+manifest.json | 2.16 KB
+/kaggle/working/Part16A_stjky0sq/manifest.json
+
+All research tables exported.
+No ZIP archive created.
+READY FOR SCIENTIFIC INTERPRETATION AND PART 16B.
+==========================================================================================

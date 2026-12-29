@@ -1,0 +1,4 @@
+dataset,matches,tied_matches,mean_predicted_tie,observed_tie_rate,tie_brier
+historical_test,1741,15,0.011204,0.007907,0.007855
+later_test,763,4,0.011204,0.005315,0.005321
+franchise_test,473,5,0.011204,0.012354,0.012203

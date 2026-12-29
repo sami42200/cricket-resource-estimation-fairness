@@ -1,0 +1,7 @@
+rule,group,eligible_chase_matches,eligible_chase_checkpoints,matched_matches,matched_checkpoints,unmatched_checkpoints,coverage_pct,original_weight_coverage_pct
+H1,balanced,763,3810,763,3807,3,99.92126,99.93349
+H1,female,337,1698,337,1698,0,100.00000,100.00000
+H1,male,426,2112,426,2109,3,99.85795,99.86698
+H2,balanced,763,3810,763,3807,3,99.92126,99.93349
+H2,female,337,1698,337,1698,0,100.00000,100.00000
+H2,male,426,2112,426,2109,3,99.85795,99.86698

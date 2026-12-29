@@ -1,0 +1,9 @@
+rule,group,metric,specifications,minimum,median,maximum,positive,negative
+H1,balanced,rmse_gain,48,1.518169,1.934802,3.692673,48,0
+H1,balanced,matched_scale_rmse_gain,48,0.847271,1.328206,3.260879,48,0
+H1,balanced,observed_delta,48,1.806230,1.977163,3.256213,48,0
+H1,balanced,expected_delta,48,1.359029,1.618650,1.862726,48,0
+H2,balanced,rmse_gain,48,1.397801,1.761133,3.412289,48,0
+H2,balanced,matched_scale_rmse_gain,48,0.726903,1.155191,2.980495,48,0
+H2,balanced,observed_delta,48,1.845389,2.001845,3.394728,48,0
+H2,balanced,expected_delta,48,1.296681,1.482358,1.800412,48,0

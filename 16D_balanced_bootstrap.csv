@@ -1,0 +1,9 @@
+rule,group,metric,estimate,bootstrap_se,low,high,replications
+H1,balanced,rmse_gain,2.069449,0.450200,1.178996,2.952521,10000
+H1,balanced,matched_scale_rmse_gain,1.408463,0.290769,0.827073,1.967860,10000
+H1,balanced,observed_delta,1.959975,0.468549,1.038588,2.867869,10000
+H1,balanced,expected_delta,1.666663,0.234344,1.226996,2.150213,10000
+H2,balanced,rmse_gain,1.891210,0.456542,0.989286,2.790399,10000
+H2,balanced,matched_scale_rmse_gain,1.230224,0.276546,0.682766,1.763582,10000
+H2,balanced,observed_delta,1.996730,0.463525,1.089148,2.890025,10000
+H2,balanced,expected_delta,1.515456,0.227305,1.084709,1.978239,10000

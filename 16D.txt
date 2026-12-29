@@ -1,0 +1,383 @@
+Part 16D | Stage 12/12: 100%
+ 12/12 [00:03<00:00,  2.82stage/s]
+==========================================================================================
+PART 16D — MATCHED FORECAST AND ADJUDICATION ANALYSIS
+==========================================================================================
+Output directory /kaggle/working/Part16D_a4oxdddv
+Bootstrap replications 10000
+Seed 16042026
+
+==========================================================================================
+STAGE 1/12 — Discovering saved Part 9E and Part 16C predictions
+==========================================================================================
+Searching Kaggle storage: 100%
+ 2/2 [00:00<00:00, 117.33location/s]
+Part 16C audit /kaggle/working/Part16C_ruevo22p/03_checkpoint_regret_audit.csv
+Part 9E predictions /kaggle/working/DLS_PAPER_2/processed/part_9E/independent_forecast_predictions.parquet
+Completed | 0.02 seconds
+
+==========================================================================================
+STAGE 2/12 — Validating decision records and existing numerical results
+==========================================================================================
+Part 16C integrity verified
+Checking decision benchmarks: 100%
+ 3/3 [00:00<00:00, 75.89rule/s]
+rule  matches  checkpoints  switches  affected_matches  observed_delta  expected_delta   status
+  H1      763         3810       321               196        1.958019        1.662659 VERIFIED
+  H2      763         3810       310               188        1.994774        1.511453 VERIFIED
+  H4      763         3810       157               124       -0.162177        0.098386 VERIFIED
+Completed | 0.46 seconds
+
+==========================================================================================
+STAGE 3/12 — Validating original Part 9E forecast predictions
+==========================================================================================
+Forecast SHA256 80133d82bb037d31459a46e3cb5380e673b16b3d82e519dda6ff2ed4b74f156c
+Original forecast rows 22914
+Reproducing forecast results: 100%
+ 2/2 [00:00<00:00, 63.42competition/s]
+gender  model  matches  checkpoints      rmse  reference   status
+female Public      358         6653 28.918183   28.91818 VERIFIED
+female     H1      358         6653 25.970497   25.97050 VERIFIED
+female     H2      358         6653 26.051914   26.05191 VERIFIED
+  male Public      453         8392 33.782144   33.78214 VERIFIED
+  male     H1      453         8392 32.381632   32.38163 VERIFIED
+  male     H2      453         8392 32.557021   32.55702 VERIFIED
+Completed | 0.10 seconds
+
+==========================================================================================
+STAGE 4/12 — Decomposing scoring-level and resource-curve effects
+==========================================================================================
+Evaluating exact scoring scales: 100%
+ 3/3 [00:00<00:00, 69.05group/s]
+
+EXACT SCORING-LEVEL RESULTS
+   group         policy  matches  checkpoints      rmse       mae      bias
+balanced  Public_pooled      811        15045 31.444353 22.660312  3.398167
+balanced Public_matched      811        15045 30.637658 21.920514  0.538925
+balanced      H1_pooled      811        15045 30.217759 21.626144  3.139515
+balanced     H1_matched      811        15045 29.351633 20.807259  0.269881
+balanced      H2_pooled      811        15045 30.184991 21.593581  3.103363
+balanced     H2_matched      811        15045 29.484418 20.901600  0.315490
+  female  Public_pooled      358         6653 28.918183 20.902097  9.228817
+  female Public_matched      358         6653 26.986965 19.476447 -1.956803
+  female      H1_pooled      358         6653 27.864431 20.145453  9.151696
+  female     H1_matched      358         6653 25.970497 18.519607 -2.022297
+  female      H2_pooled      358         6653 27.711604 19.990636  8.399266
+  female     H2_matched      358         6653 26.051914 18.560683 -2.661281
+    male  Public_pooled      453         8392 33.782144 24.418527 -2.432482
+    male Public_matched      453         8392 33.897432 24.364582  3.034652
+    male      H1_pooled      453         8392 32.400607 23.106835 -2.872666
+    male     H1_matched      453         8392 32.381632 23.094912  2.562059
+    male      H2_pooled      453         8392 32.470515 23.196525 -2.192540
+    male     H2_matched      453         8392 32.557021 23.242516  3.292261
+
+RMSE GAIN DECOMPOSITION
+   group model  total_rmse_gain  scale_gain_public_curve  curve_gain_matched_scale  curve_gain_pooled_scale  scale_gain_candidate_curve  order_averaged_scale_gain  order_averaged_curve_gain
+balanced    H1         2.092719                 0.806695                  1.286024                 1.226594                    0.866125                   0.836410                   1.256309
+balanced    H2         1.959934                 0.806695                  1.153240                 1.259362                    0.700573                   0.753634                   1.206301
+  female    H1         2.947687                 1.931219                  1.016468                 1.053752                    1.893935                   1.912577                   1.035110
+  female    H2         2.866269                 1.931219                  0.935051                 1.206579                    1.659690                   1.795454                   1.070815
+    male    H1         1.400513                -0.115287                  1.515800                 1.381537                    0.018975                  -0.048156                   1.448669
+    male    H2         1.225124                -0.115287                  1.340411                 1.311629                   -0.086506                  -0.100897                   1.326020
+Completed | 0.06 seconds
+
+==========================================================================================
+STAGE 5/12 — Matching first and second innings by match and completed over
+==========================================================================================
+Matching innings checkpoints: 100%
+ 2/2 [00:00<00:00, 23.66rule/s]
+H1 | Matched matches 763 | Matched checkpoints 3807
+H2 | Matched matches 763 | Matched checkpoints 3807
+rule    group  eligible_chase_matches  eligible_chase_checkpoints  matched_matches  matched_checkpoints  unmatched_checkpoints  coverage_pct  original_weight_coverage_pct
+  H1 balanced                     763                        3810              763                 3807                      3      99.92126                      99.93349
+  H1   female                     337                        1698              337                 1698                      0     100.00000                     100.00000
+  H1     male                     426                        2112              426                 2109                      3      99.85795                      99.86698
+  H2 balanced                     763                        3810              763                 3807                      3      99.92126                      99.93349
+  H2   female                     337                        1698              337                 1698                      0     100.00000                     100.00000
+  H2     male                     426                        2112              426                 2109                      3      99.85795                      99.86698
+Completed | 0.10 seconds
+
+==========================================================================================
+STAGE 6/12 — Quantifying sample and checkpoint selection effects
+==========================================================================================
+Evaluating sample restrictions: 100%
+ 2/2 [00:00<00:00,  8.68rule/s]
+
+BALANCED SAMPLE-SELECTION ANALYSIS
+rule                        sample    group  matches  checkpoints  public_rmse  public_matched_rmse  candidate_rmse  rmse_gain  matched_scale_rmse_gain  observed_delta  expected_delta  switches
+  H1 A_all_first_innings_all_overs balanced      811        15045    31.444353            30.637658       29.351633   2.092719                 1.286024             NaN             NaN       NaN
+  H1   B_chase_match_ids_all_overs balanced      763        14280    29.514600            28.846876       28.003405   1.511194                 0.843471             NaN             NaN       NaN
+  H1   C_chase_match_ids_six_overs balanced      763         4510    25.590666            25.083423       23.926346   1.664320                 1.157077             NaN             NaN       NaN
+  H1     D_common_live_checkpoints balanced      763         3807    29.212929            28.551942       27.143480   2.069449                 1.408463        1.959975        1.666663     321.0
+  H1         E_common_same_wickets balanced      376          669    28.206904            27.737619       27.625168   0.581736                 0.112451        2.027060        2.589449      71.0
+  H2 A_all_first_innings_all_overs balanced      811        15045    31.444353            30.637658       29.484418   1.959934                 1.153240             NaN             NaN       NaN
+  H2   B_chase_match_ids_all_overs balanced      763        14280    29.514600            28.846876       28.113980   1.400619                 0.732896             NaN             NaN       NaN
+  H2   C_chase_match_ids_six_overs balanced      763         4510    25.590666            25.083423       24.062745   1.527922                 1.020679             NaN             NaN       NaN
+  H2     D_common_live_checkpoints balanced      763         3807    29.212929            28.551942       27.321719   1.891210                 1.230224        1.996730        1.515456     310.0
+  H2         E_common_same_wickets balanced      376          669    28.206904            27.737619       27.719585   0.487319                 0.018034        1.591133        2.390122      69.0
+Completed | 0.24 seconds
+
+==========================================================================================
+STAGE 7/12 — Estimating joint forecast and decision performance
+==========================================================================================
+Building match-level paired results: 100%
+ 2/2 [00:00<00:00, 35.05rule/s]
+
+JOINT PERFORMANCE ON IDENTICAL MATCHES AND OVERS
+rule    group  matches  checkpoints  affected_matches  public_rmse  public_matched_rmse  candidate_rmse  rmse_gain  matched_scale_rmse_gain  observed_delta  expected_delta  forecast_better_matches  forecast_better_decision_worse  forecast_better_decision_better  forecast_better_decision_unchanged  forecast_better_decision_worse_pct
+  H1 balanced      763         3807               196    29.212929            28.551942       27.143480   2.069449                 1.408463        1.959975        1.666663                      385                              65                               25                                 295                            8.590017
+  H1   female      337         1698                90    27.182197            25.172284       24.154829   3.027368                 1.017454        2.040059        1.583680                      177                              31                               16                                 130                            9.198813
+  H1     male      426         2109               106    31.111390            31.571870       29.834229   1.277162                 1.737641        1.879890        1.749646                      208                              34                                9                                 165                            7.981221
+  H2 balanced      763         3807               188    29.212929            28.551942       27.321719   1.891210                 1.230224        1.996730        1.515456                      385                              66                               23                                 296                            8.707388
+  H2   female      337         1698                92    27.182197            25.172284       24.287642   2.894555                 0.884641        2.317013        1.755441                      172                              31                               14                                 127                            9.198813
+  H2     male      426         2109                96    31.111390            31.571870       30.051007   1.060383                 1.520862        1.676448        1.275472                      213                              35                                9                                 169                            8.215962
+Completed | 0.07 seconds
+
+==========================================================================================
+STAGE 8/12 — Running 10,000 paired match-bootstrap replications
+==========================================================================================
+Paired match bootstrap: 100%
+ 40/40 [00:00<00:00, 74.53batch/s]
+
+H1 balanced bootstrap
+Fraction with improved forecasts and worse observed decisions 1.0
+Fraction with matched-scale forecast improvement and worse observed decisions 1.0
+Fraction with improved forecasts and higher expected regret 1.0
+
+H2 balanced bootstrap
+Fraction with improved forecasts and worse observed decisions 1.0
+Fraction with matched-scale forecast improvement and worse observed decisions 1.0
+Fraction with improved forecasts and higher expected regret 1.0
+
+BALANCED PAIRED BOOTSTRAP INTERVALS
+rule    group                  metric  estimate  bootstrap_se      low     high  replications
+  H1 balanced               rmse_gain  2.069449      0.450200 1.178996 2.952521         10000
+  H1 balanced matched_scale_rmse_gain  1.408463      0.290769 0.827073 1.967860         10000
+  H1 balanced          observed_delta  1.959975      0.468549 1.038588 2.867869         10000
+  H1 balanced          expected_delta  1.666663      0.234344 1.226996 2.150213         10000
+  H2 balanced               rmse_gain  1.891210      0.456542 0.989286 2.790399         10000
+  H2 balanced matched_scale_rmse_gain  1.230224      0.276546 0.682766 1.763582         10000
+  H2 balanced          observed_delta  1.996730      0.463525 1.089148 2.890025         10000
+  H2 balanced          expected_delta  1.515456      0.227305 1.084709 1.978239         10000
+
+Bootstrap fractions describe resampling stability.
+They are not posterior probabilities or publication probabilities.
+Completed | 0.58 seconds
+
+==========================================================================================
+STAGE 9/12 — Examining forecast improvements and changed decisions
+==========================================================================================
+Analysing switched decisions: 100%
+ 2/2 [00:00<00:00, 15.45rule/s]
+
+H2 FORECAST GAINS BY DECISION STATUS
+rule    group          category  matches  checkpoints  weight_pct  mean_squared_error_gain  matched_scale_mse_gain  forecast_improved_pct  forecast_gain_contribution  observed_contribution  expected_contribution
+  H2 balanced               all      763         3807   100.00000                106.91891                68.73710               54.65587                   106.91891                1.99673                1.51546
+  H2 balanced         unchanged      763         3497    92.71366                108.01433                71.95830               54.84814                   100.14405                0.00000                0.00000
+  H2 balanced           changed      188          310     7.28634                 92.98034                27.74954               52.20948                     6.77486                1.99673                1.51546
+  H2 balanced decision_improved       74          108     2.48325                -25.72362               -44.07482               45.41481                    -0.63878               -1.91219                0.17501
+  H2 balanced decision_worsened      131          199     4.73923                156.40726                66.39074               55.53863                     7.41250                3.90892                1.32826
+  H2 balanced   changed_neutral        2            3     0.06385                  1.78860               -46.97766               69.36364                     0.00114                0.00000                0.01219
+
+H2 DECISION RESULTS BY FORECAST IMPROVEMENT
+rule    group    scale forecast_category  matches  checkpoints  weight_pct  switches  decision_better  decision_worse  conditional_observed_delta  conditional_expected_delta  observed_contribution  expected_contribution
+  H2 balanced original forecast_improved      607         2037    54.65587       158               48             108                     2.45924                     1.56045                1.34412                0.85288
+  H2 balanced original forecast_worsened      526         1770    45.34413       152               60              91                     1.43924                     1.46122                0.65261                0.66258
+  H2 balanced  matched forecast_improved      639         2078    55.32354       160               45             113                     2.59465                     1.84397                1.43545                1.02015
+  H2 balanced  matched forecast_worsened      558         1729    44.67646       150               63              86                     1.25632                     1.10865                0.56128                0.49531
+Completed | 0.14 seconds
+
+==========================================================================================
+STAGE 10/12 — Evaluating over-specific and wicket-state performance
+==========================================================================================
+Evaluating checkpoint-specific patterns: 100%
+ 2/2 [00:00<00:00,  5.51rule/s]
+
+OVER-SPECIFIC H2 RESULTS
+rule    group  over  matches  switches  observed_delta  expected_delta  public_rmse  public_matched_rmse  candidate_rmse  rmse_gain  matched_scale_rmse_gain
+  H2 balanced     5      763        81        2.579896        2.462807    37.329845            36.518147       35.927169   1.402676                 0.590979
+  H2 balanced     8      724        59        3.203899        1.644561    29.003150            28.558229       27.572055   1.431094                 0.986174
+  H2 balanced    10      688        61        2.517709        2.302612    24.806713            24.447824       23.708483   1.098229                 0.739341
+  H2 balanced    12      652        53        0.241073        1.452166    20.853795            20.426450       19.689203   1.164592                 0.737247
+  H2 balanced    15      564        34        2.045020        0.567236    15.389028            15.281434       14.212142   1.176886                 1.069292
+  H2 balanced    18      416        22        1.833711        0.094511     8.276627             8.396685        7.643908   0.632719                 0.752778
+
+Sparse wicket-state cells are flagged.
+These subgroup analyses are exploratory.
+Completed | 0.37 seconds
+
+==========================================================================================
+STAGE 11/12 — Comparing realised and expected losses by competitive confidence
+==========================================================================================
+Auditing competitive confidence: 100%
+ 6/6 [00:00<00:00, 10.64comparison/s]
+
+CONFIDENCE CONCENTRATION AT 70%
+          probability_model rule    group  cutoff  high_checkpoints  high_switches  all_switches  switch_share_pct  high_expected_contribution  total_expected_delta  high_observed_contribution  total_observed_delta  expected_net_share_pct  observed_net_share_pct
+        Logistic_calibrated   H1 balanced     0.7              3122            145           321          45.17134                     1.54834               1.66266                     1.24752               1.95802                93.12422                63.71360
+        Logistic_calibrated   H2 balanced     0.7              3122            132           310          42.58065                     1.40126               1.51145                     1.20587               1.99477                92.70922                60.45130
+        Logistic_calibrated   H4 balanced     0.7              3122             54           157          34.39490                     0.10331               0.09839                    -0.09441              -0.16218                     NaN                     NaN
+GradientBoosting_calibrated   H1 balanced     0.7              3048            129           321          40.18692                     1.33273               1.49634                     1.46757               1.95802                89.06625                74.95171
+GradientBoosting_calibrated   H2 balanced     0.7              3048            122           310          39.35484                     1.27344               1.39993                     1.45570               1.99477                90.96481                72.97544
+GradientBoosting_calibrated   H4 balanced     0.7              3048             41           157          26.11465                     0.07826               0.04292                     0.01731              -0.16218                     NaN                     NaN
+
+DIRECTION OF DECISION CHANGES
+  probability_model rule    group                movement  switches  affected_matches  weighted_exposure_pct  observed_better  observed_worse  observed_neutral  observed_contribution  expected_contribution  conditional_observed_delta
+Logistic_calibrated   H1 balanced away_from_favoured_team       224               147                5.33844               68             153                 3                1.93099                2.03497                    36.17145
+Logistic_calibrated   H1 balanced   towards_favoured_team        97                75                2.18331               50              47                 0                0.02703               -0.37231                     1.23788
+Logistic_calibrated   H2 balanced away_from_favoured_team       215               139                5.12204               60             152                 3                1.96747                1.88974                    38.41189
+Logistic_calibrated   H2 balanced   towards_favoured_team        95                76                2.15452               48              47                 0                0.02730               -0.37829                     1.26722
+Logistic_calibrated   H4 balanced away_from_favoured_team        87                78                1.96787               41              46                 0                0.18569                0.41535                     9.43589
+Logistic_calibrated   H4 balanced   towards_favoured_team        70                65                1.63488               48              22                 0               -0.34786               -0.31696                   -21.27762
+Completed | 0.58 seconds
+
+==========================================================================================
+STAGE 12/12 — Saving individual results and reproducibility records
+==========================================================================================
+Preparing matched checkpoint records: 100%
+ 2/2 [00:00<00:00, 131.98rule/s]
+Saving individual CSV files: 100%
+ 19/19 [00:00<00:00, 44.25file/s]
+Completed | 0.42 seconds
+Generating SHA256 checksums: 100%
+ 22/22 [00:00<00:00, 1097.01file/s]
+
+==========================================================================================
+PART 16D — FINAL SCIENTIFIC SUMMARY
+==========================================================================================
+Forecast predictions available True
+Output directory /kaggle/working/Part16D_a4oxdddv
+
+A. ORIGINAL DECISION VERIFICATION
+rule  matches  checkpoints  switches  affected_matches  observed_delta  expected_delta   status
+  H1      763         3810       321               196        1.958019        1.662659 VERIFIED
+  H2      763         3810       310               188        1.994774        1.511453 VERIFIED
+  H4      763         3810       157               124       -0.162177        0.098386 VERIFIED
+
+B. EXACT SCORING-LEVEL DECOMPOSITION
+   group model  total_rmse_gain  scale_gain_public_curve  curve_gain_matched_scale  curve_gain_pooled_scale  scale_gain_candidate_curve  order_averaged_scale_gain  order_averaged_curve_gain
+balanced    H1         2.092719                 0.806695                  1.286024                 1.226594                    0.866125                   0.836410                   1.256309
+balanced    H2         1.959934                 0.806695                  1.153240                 1.259362                    0.700573                   0.753634                   1.206301
+
+C. MATCHING COVERAGE
+rule    group  eligible_chase_matches  eligible_chase_checkpoints  matched_matches  matched_checkpoints  unmatched_checkpoints  coverage_pct  original_weight_coverage_pct
+  H1 balanced                     763                        3810              763                 3807                      3      99.92126                      99.93349
+  H1   female                     337                        1698              337                 1698                      0     100.00000                     100.00000
+  H1     male                     426                        2112              426                 2109                      3      99.85795                      99.86698
+  H2 balanced                     763                        3810              763                 3807                      3      99.92126                      99.93349
+  H2   female                     337                        1698              337                 1698                      0     100.00000                     100.00000
+  H2     male                     426                        2112              426                 2109                      3      99.85795                      99.86698
+
+D. MATCHED FORECAST AND DECISION PERFORMANCE
+rule    group  matches  checkpoints  affected_matches  public_rmse  public_matched_rmse  candidate_rmse  rmse_gain  matched_scale_rmse_gain  observed_delta  expected_delta  forecast_better_matches  forecast_better_decision_worse  forecast_better_decision_better  forecast_better_decision_unchanged  forecast_better_decision_worse_pct
+  H1 balanced      763         3807               196    29.212929            28.551942       27.143480   2.069449                 1.408463        1.959975        1.666663                      385                              65                               25                                 295                            8.590017
+  H1   female      337         1698                90    27.182197            25.172284       24.154829   3.027368                 1.017454        2.040059        1.583680                      177                              31                               16                                 130                            9.198813
+  H1     male      426         2109               106    31.111390            31.571870       29.834229   1.277162                 1.737641        1.879890        1.749646                      208                              34                                9                                 165                            7.981221
+  H2 balanced      763         3807               188    29.212929            28.551942       27.321719   1.891210                 1.230224        1.996730        1.515456                      385                              66                               23                                 296                            8.707388
+  H2   female      337         1698                92    27.182197            25.172284       24.287642   2.894555                 0.884641        2.317013        1.755441                      172                              31                               14                                 127                            9.198813
+  H2     male      426         2109                96    31.111390            31.571870       30.051007   1.060383                 1.520862        1.676448        1.275472                      213                              35                                9                                 169                            8.215962
+
+E. BALANCED PAIRED BOOTSTRAP INTERVALS
+rule    group                  metric  estimate  bootstrap_se      low     high  replications
+  H1 balanced               rmse_gain  2.069449      0.450200 1.178996 2.952521         10000
+  H1 balanced matched_scale_rmse_gain  1.408463      0.290769 0.827073 1.967860         10000
+  H1 balanced          observed_delta  1.959975      0.468549 1.038588 2.867869         10000
+  H1 balanced          expected_delta  1.666663      0.234344 1.226996 2.150213         10000
+  H2 balanced               rmse_gain  1.891210      0.456542 0.989286 2.790399         10000
+  H2 balanced matched_scale_rmse_gain  1.230224      0.276546 0.682766 1.763582         10000
+  H2 balanced          observed_delta  1.996730      0.463525 1.089148 2.890025         10000
+  H2 balanced          expected_delta  1.515456      0.227305 1.084709 1.978239         10000
+
+F. H2 SAMPLE-SELECTION ANALYSIS
+rule                        sample    group  matches  checkpoints  public_rmse  public_matched_rmse  candidate_rmse  rmse_gain  matched_scale_rmse_gain  observed_delta  expected_delta  switches
+  H2 A_all_first_innings_all_overs balanced      811        15045    31.444353            30.637658       29.484418   1.959934                 1.153240             NaN             NaN       NaN
+  H2   B_chase_match_ids_all_overs balanced      763        14280    29.514600            28.846876       28.113980   1.400619                 0.732896             NaN             NaN       NaN
+  H2   C_chase_match_ids_six_overs balanced      763         4510    25.590666            25.083423       24.062745   1.527922                 1.020679             NaN             NaN       NaN
+  H2     D_common_live_checkpoints balanced      763         3807    29.212929            28.551942       27.321719   1.891210                 1.230224        1.996730        1.515456     310.0
+  H2         E_common_same_wickets balanced      376          669    28.206904            27.737619       27.719585   0.487319                 0.018034        1.591133        2.390122      69.0
+
+G. H2 OVER-SPECIFIC PERFORMANCE
+rule    group  over  matches  switches  observed_delta  expected_delta  public_rmse  public_matched_rmse  candidate_rmse  rmse_gain  matched_scale_rmse_gain
+  H2 balanced     5      763        81        2.579896        2.462807    37.329845            36.518147       35.927169   1.402676                 0.590979
+  H2 balanced     8      724        59        3.203899        1.644561    29.003150            28.558229       27.572055   1.431094                 0.986174
+  H2 balanced    10      688        61        2.517709        2.302612    24.806713            24.447824       23.708483   1.098229                 0.739341
+  H2 balanced    12      652        53        0.241073        1.452166    20.853795            20.426450       19.689203   1.164592                 0.737247
+  H2 balanced    15      564        34        2.045020        0.567236    15.389028            15.281434       14.212142   1.176886                 1.069292
+  H2 balanced    18      416        22        1.833711        0.094511     8.276627             8.396685        7.643908   0.632719                 0.752778
+
+H. COMPETITIVE CONFIDENCE CONCENTRATION
+          probability_model rule    group  cutoff  high_checkpoints  high_switches  all_switches  switch_share_pct  high_expected_contribution  total_expected_delta  high_observed_contribution  total_observed_delta  expected_net_share_pct  observed_net_share_pct
+        Logistic_calibrated   H1 balanced     0.7              3122            145           321         45.171340                    1.548339              1.662659                    1.247524              1.958019               93.124220               63.713604
+        Logistic_calibrated   H2 balanced     0.7              3122            132           310         42.580645                    1.401256              1.511453                    1.205867              1.994774               92.709215               60.451304
+        Logistic_calibrated   H4 balanced     0.7              3122             54           157         34.394904                    0.103309              0.098386                   -0.094413             -0.162177                     NaN                     NaN
+GradientBoosting_calibrated   H1 balanced     0.7              3048            129           321         40.186916                    1.332732              1.496338                    1.467569              1.958019               89.066250               74.951714
+GradientBoosting_calibrated   H2 balanced     0.7              3048            122           310         39.354839                    1.273445              1.399931                    1.455695              1.994774               90.964812               72.975439
+GradientBoosting_calibrated   H4 balanced     0.7              3048             41           157         26.114650                    0.078262              0.042921                    0.017310             -0.162177                     NaN                     NaN
+
+I. DIRECTION OF DECISION CHANGES
+  probability_model rule    group                movement  switches  affected_matches  weighted_exposure_pct  observed_better  observed_worse  observed_neutral  observed_contribution  expected_contribution  conditional_observed_delta
+Logistic_calibrated   H1 balanced away_from_favoured_team       224               147               5.338443               68             153                 3               1.930992               2.034966                   36.171449
+Logistic_calibrated   H1 balanced   towards_favoured_team        97                75               2.183308               50              47                 0               0.027027              -0.372307                    1.237876
+Logistic_calibrated   H2 balanced away_from_favoured_team       215               139               5.122038               60             152                 3               1.967472               1.889741                   38.411892
+Logistic_calibrated   H2 balanced   towards_favoured_team        95                76               2.154516               48              47                 0               0.027302              -0.378288                    1.267216
+Logistic_calibrated   H4 balanced away_from_favoured_team        87                78               1.967872               41              46                 0               0.185686               0.415350                    9.435894
+Logistic_calibrated   H4 balanced   towards_favoured_team        70                65               1.634880               48              22                 0              -0.347864              -0.316964                  -21.277623
+
+==========================================================================================
+INDIVIDUAL OUTPUT FILES
+==========================================================================================
+01_decision_verification.csv | 0.25 KB
+/kaggle/working/Part16D_a4oxdddv/01_decision_verification.csv
+02_forecast_verification.csv | 0.35 KB
+/kaggle/working/Part16D_a4oxdddv/02_forecast_verification.csv
+03_exact_scoring_levels.csv | 1.28 KB
+/kaggle/working/Part16D_a4oxdddv/03_exact_scoring_levels.csv
+04_scoring_level_decomposition.csv | 0.82 KB
+/kaggle/working/Part16D_a4oxdddv/04_scoring_level_decomposition.csv
+05_matching_coverage.csv | 0.46 KB
+/kaggle/working/Part16D_a4oxdddv/05_matching_coverage.csv
+06_sample_selection.csv | 3.97 KB
+/kaggle/working/Part16D_a4oxdddv/06_sample_selection.csv
+07_joint_performance.csv | 1.18 KB
+/kaggle/working/Part16D_a4oxdddv/07_joint_performance.csv
+08_matched_match_audit.csv | 153.00 KB
+/kaggle/working/Part16D_a4oxdddv/08_matched_match_audit.csv
+09_paired_bootstrap_intervals.csv | 2.16 KB
+/kaggle/working/Part16D_a4oxdddv/09_paired_bootstrap_intervals.csv
+10_balanced_bootstrap_draws.csv | 1242.91 KB
+/kaggle/working/Part16D_a4oxdddv/10_balanced_bootstrap_draws.csv
+11_forecast_by_decision_status.csv | 4.41 KB
+/kaggle/working/Part16D_a4oxdddv/11_forecast_by_decision_status.csv
+12_decisions_by_forecast_gain.csv | 3.14 KB
+/kaggle/working/Part16D_a4oxdddv/12_decisions_by_forecast_gain.csv
+13_over_specific_results.csv | 4.30 KB
+/kaggle/working/Part16D_a4oxdddv/13_over_specific_results.csv
+14_wicket_state_results.csv | 20.32 KB
+/kaggle/working/Part16D_a4oxdddv/14_wicket_state_results.csv
+15_confidence_observed_expected.csv | 16.83 KB
+/kaggle/working/Part16D_a4oxdddv/15_confidence_observed_expected.csv
+16_confidence_concentration.csv | 10.12 KB
+/kaggle/working/Part16D_a4oxdddv/16_confidence_concentration.csv
+17_direction_of_decision_changes.csv | 4.76 KB
+/kaggle/working/Part16D_a4oxdddv/17_direction_of_decision_changes.csv
+18_matched_checkpoint_audit.csv | 1716.80 KB
+/kaggle/working/Part16D_a4oxdddv/18_matched_checkpoint_audit.csv
+19_input_provenance.csv | 0.35 KB
+/kaggle/working/Part16D_a4oxdddv/19_input_provenance.csv
+20_manifest.json | 1.24 KB
+/kaggle/working/Part16D_a4oxdddv/20_manifest.json
+21_execution_times.csv | 0.70 KB
+/kaggle/working/Part16D_a4oxdddv/21_execution_times.csv
+README.txt | 1.69 KB
+/kaggle/working/Part16D_a4oxdddv/README.txt
+SHA256SUMS.txt | 2.03 KB
+/kaggle/working/Part16D_a4oxdddv/SHA256SUMS.txt
+
+Total execution time 3.26
+Total output files 23
+No models refitted.
+No previous experiments rerun.
+No ZIP archive created.
+PART 16D COMPLETED SUCCESSFULLY.
+==========================================================================================
+204

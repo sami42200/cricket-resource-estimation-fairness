@@ -1,0 +1,601 @@
+==========================================================================================
+PART 16B — CALIBRATED COMPETITIVE-POSITION MODELLING
+==========================================================================================
+Output directory: /kaggle/working/Part16B_4y84q3wf
+NumPy: 2.1.3
+Pandas: 2.3.3
+Scikit-learn: 1.6.1
+Random seed: 20261229
+Part 16B | Stage 14/14: 100%
+ 14/14 [00:08<00:00,  1.39s/stage, elapsed=0.1 min]
+
+==========================================================================================
+STAGE 1/14 — Locating historical and later checkpoint datasets
+==========================================================================================
+Scanning Kaggle locations: 100%
+ 2/2 [00:00<00:00, 62.92location/s]
+Inspecting existing archives: 100%
+ 8/8 [00:00<00:00, 499.02archive/s]
+locked_model.json | Candidate files: 5
+later_states.csv | Candidate files: 2
+chase_checkpoints.parquet | Candidate files: 3
+club_states.csv | Candidate files: 2
+
+Completed: Dataset discovery | Elapsed: 0.05 seconds
+
+==========================================================================================
+STAGE 2/14 — Validating original data fingerprints
+==========================================================================================
+Checking frozen model metadata:   0%
+ 0/5 [00:00<?, ?file/s]
+Original H4 metadata verified.
+Checking historical dataset:   0%
+ 0/3 [00:00<?, ?file/s]
+Checking later international dataset:   0%
+ 0/2 [00:00<?, ?file/s]
+Checking optional franchise dataset:   0%
+ 0/2 [00:00<?, ?file/s]
+
+Historical source:
+/kaggle/working/DLS_PAPER_2/processed/chase_checkpoints.parquet
+
+Later source:
+/kaggle/working/Part13A_fr6qf44n/later_states.csv
+
+Franchise source:
+/kaggle/working/Part14B_x8a46w2e/club_states.csv
+
+Completed: Fingerprint verification | Elapsed: 0.35 seconds
+
+==========================================================================================
+STAGE 3/14 — Checking data quality and chronological separation
+==========================================================================================
+Validating match datasets: 100%
+ 3/3 [00:00<00:00, 19.35dataset/s]
+Checking cohort counts: 100%
+ 5/5 [00:00<00:00, 176.34cohort/s]
+
+COHORT INVENTORY
+        dataset  matches  checkpoints      start        end  women_matches  men_matches  tied_matches
+          train     2056        11024 2005-02-17 2022-12-23            661         1395            21
+    calibration      520         2582 2023-01-03 2023-12-27            212          308             5
+historical_test     1741         8956 2024-01-05 2026-03-05            700         1041            15
+     later_test      763         3810 2026-03-07 2026-12-21            337          426             4
+ franchise_test      473         2643 2024-01-01 2026-12-21            168          305             5
+
+All chronological checks passed.
+No match-ID overlap detected.
+
+Completed: Cohort verification | Elapsed: 0.18 seconds
+
+==========================================================================================
+STAGE 4/14 — Constructing independent match-state predictors
+==========================================================================================
+Engineering predictors: 100%
+ 5/5 [00:00<00:00, 240.87cohort/s]
+
+Predictor count: 20
+01. first_total
+02. current_runs
+03. balls_remaining
+04. runs_required
+05. wickets_remaining
+06. current_run_rate
+07. required_run_rate
+08. initial_required_rate
+09. rate_gap
+10. rate_pressure
+11. target_fraction_scored
+12. innings_fraction_used
+13. runs_per_wicket_remaining
+14. log_runs_required
+15. log_balls_remaining
+16. log_required_rate
+17. wicket_pressure
+18. wickets_lost_fraction
+19. stage_wicket_interaction
+20. competition_women
+
+Resource-table predictors included: 0
+Future-result predictors included: 0
+
+Completed: Feature engineering | Elapsed: 0.02 seconds
+
+==========================================================================================
+STAGE 5/14 — Preparing estimation weights and fixed data splits
+==========================================================================================
+Preparing outcome arrays: 100%
+ 5/5 [00:00<00:00, 289.26cohort/s]
+
+Non-tied training checkpoints: 10898
+Non-tied calibration checkpoints: 2552
+Training regulation-tie checkpoints: 126
+Calibration regulation-tie checkpoints: 30
+
+Completed: Preparation of training arrays | Elapsed: 0.04 seconds
+
+==========================================================================================
+STAGE 6/14 — Training independent logistic regression
+==========================================================================================
+Logistic regression: 100%
+ 3/3 [00:00<00:00, 39.69task/s]
+
+Largest standardised logistic coefficients
+                  feature  standardised_coefficient  absolute_coefficient
+   target_fraction_scored                   1.14804               1.14804
+        log_required_rate                  -0.96632               0.96632
+runs_per_wicket_remaining                  -0.71504               0.71504
+        log_runs_required                  -0.64847               0.64847
+            rate_pressure                  -0.53678               0.53678
+        required_run_rate                  -0.49642               0.49642
+                 rate_gap                  -0.49484               0.49484
+          balls_remaining                   0.42622               0.42622
+    innings_fraction_used                  -0.42622               0.42622
+        competition_women                  -0.40673               0.40673
+
+Coefficients are descriptive because several predictors are correlated.
+
+Completed: Logistic regression | Elapsed: 0.08 seconds
+
+==========================================================================================
+STAGE 7/14 — Training nonlinear gradient-boosted probability model
+==========================================================================================
+Building gradient-boosted trees: 100%
+ 200/200 [00:01<00:00, 103.55tree/s, trees=200]
+
+Gradient boosting completed.
+Trees: 200
+
+Completed: Gradient boosting | Elapsed: 1.77 seconds
+
+==========================================================================================
+STAGE 8/14 — Estimating regulation tie probabilities
+==========================================================================================
+Regulation tie estimation: 100%
+ 3/3 [00:00<00:00, 298.38task/s]
+
+Training tied matches: 21
+Tie model: Smoothed training tie probability
+Estimated tie probability: 0.01120384
+Tie estimates will be evaluated separately because ties are relatively sparse.
+
+Completed: Tie probability estimation | Elapsed: 0.01 seconds
+
+==========================================================================================
+STAGE 9/14 — Calibrating win probabilities on 2023 data
+==========================================================================================
+Fitting temporal recalibration models: 100%
+ 2/2 [00:00<00:00, 11.97model/s]
+
+CALIBRATION PARAMETERS
+           model  calibration_year  intercept    slope
+        Logistic              2023   0.050281 0.996637
+GradientBoosting              2023   0.040597 0.870141
+
+Completed: Temporal probability calibration | Elapsed: 0.18 seconds
+
+==========================================================================================
+STAGE 10/14 — Generating independent test-set probability predictions
+==========================================================================================
+Predicting test cohorts: 100%
+ 15/15 [00:00<00:00, 20.55task/s, cohort=franchise_test, observations=2643]
+
+All probability predictions generated.
+Three-outcome probability normalisation verified.
+
+Completed: Out-of-sample predictions | Elapsed: 0.84 seconds
+
+==========================================================================================
+STAGE 11/14 — Evaluating probability accuracy and calibration
+==========================================================================================
+Evaluating probability models: 100%
+ 65/65 [00:01<00:00, 71.82comparison/s]
+
+==========================================================================================
+A. OVERALL PROBABILITY PERFORMANCE
+==========================================================================================
+        dataset                       model  matches  binary_brier  binary_logloss     AUC  accuracy_pct     ECE  calibration_intercept  calibration_slope  multiclass_brier  multiclass_logloss
+historical_test                       Prior     1741       0.25014         0.69345 0.50000      52.50149 0.02774                    NaN                NaN           0.50808             0.73464
+historical_test                    Logistic     1741       0.07649         0.24111 0.96458      89.23201 0.01689               -0.22073            1.09990           0.16484             0.28586
+historical_test         Logistic_calibrated     1741       0.07682         0.24212 0.96458      89.09464 0.02101               -0.27662            1.10390           0.16548             0.28686
+historical_test            GradientBoosting     1741       0.08090         0.25532 0.96015      88.60687 0.01508               -0.19161            0.95326           0.17350             0.29997
+historical_test GradientBoosting_calibrated     1741       0.08121         0.25664 0.96015      88.39132 0.01981               -0.23663            1.09603           0.17413             0.30127
+     later_test                       Prior      763       0.25254         0.69825 0.50000      50.23127 0.05044                    NaN                NaN           0.51029             0.72962
+     later_test                    Logistic      763       0.07613         0.23478 0.96556      88.89925 0.02086               -0.12349            1.10863           0.16052             0.26861
+     later_test         Logistic_calibrated      763       0.07637         0.23541 0.96556      88.72113 0.02021               -0.17952            1.11245           0.16101             0.26923
+     later_test            GradientBoosting      763       0.07688         0.23756 0.96449      88.49868 0.01324               -0.11143            1.01167           0.16189             0.27138
+     later_test GradientBoosting_calibrated      763       0.07704         0.24006 0.96449      88.46981 0.02124               -0.15778            1.16254           0.16228             0.27387
+ franchise_test                       Prior      473       0.25982         0.71287 0.50000      43.33144 0.11944                    NaN                NaN           0.53139             0.77076
+ franchise_test                    Logistic      473       0.12341         0.38279 0.92654      82.30242 0.09812                0.89861            1.00319           0.26434             0.44448
+ franchise_test         Logistic_calibrated      473       0.12170         0.37787 0.92654      82.39091 0.09257                0.84813            1.00640           0.26096             0.43962
+ franchise_test            GradientBoosting      473       0.12404         0.38643 0.92146      81.38104 0.08923                0.78146            0.97005           0.26600             0.44830
+ franchise_test GradientBoosting_calibrated      473       0.12239         0.38047 0.92146      81.68865 0.08360                0.73644            1.11478           0.26266             0.44241
+
+==========================================================================================
+B. LATER INTERNATIONAL COMPETITION-SPECIFIC PERFORMANCE
+==========================================================================================
+ group                       model  matches  binary_brier  binary_logloss     AUC     ECE  calibration_intercept  calibration_slope
+female                       Prior      337       0.25105         0.69527 0.50000 0.03633                    NaN                NaN
+female                    Logistic      337       0.07914         0.24241 0.96278 0.02938               -0.04840            1.14378
+female         Logistic_calibrated      337       0.07928         0.24281 0.96278 0.02761               -0.10615            1.14763
+female            GradientBoosting      337       0.07628         0.23311 0.96542 0.02062               -0.16346            1.02564
+female GradientBoosting_calibrated      337       0.07640         0.23608 0.96542 0.02495               -0.21005            1.17845
+  male                       Prior      426       0.25403         0.70124 0.50000 0.06454                    NaN                NaN
+  male                    Logistic      426       0.07312         0.22715 0.96817 0.02086               -0.20340            1.07950
+  male         Logistic_calibrated      426       0.07347         0.22801 0.96817 0.02475               -0.25743            1.08270
+  male            GradientBoosting      426       0.07749         0.24202 0.96353 0.02128               -0.05915            0.99770
+  male GradientBoosting_calibrated      426       0.07768         0.24405 0.96353 0.02136               -0.10580            1.14676
+
+Completed: Probability performance evaluation | Elapsed: 1.17 seconds
+
+==========================================================================================
+STAGE 12/14 — Evaluating calibration by innings stage and boundary distance
+==========================================================================================
+Evaluating checkpoint calibration: 100%
+ 74/74 [00:00<00:00, 244.50state/s]
+
+==========================================================================================
+C. LATER INTERNATIONAL STATE-SPECIFIC CALIBRATION
+==========================================================================================
+                      model                   state  matches  checkpoints  mean_prediction  observed_frequency   brier     ECE     AUC
+        Logistic_calibrated                  over_5      759          759          0.62980             0.61953 0.07982 0.02997 0.96028
+        Logistic_calibrated                  over_8      720          720          0.55006             0.53578 0.08328 0.03361 0.95902
+        Logistic_calibrated                 over_10      684          684          0.50541             0.49206 0.08537 0.03115 0.95676
+        Logistic_calibrated                 over_12      648          648          0.47018             0.45852 0.07651 0.02117 0.96492
+        Logistic_calibrated                 over_15      562          562          0.41374             0.39504 0.06589 0.02730 0.97319
+        Logistic_calibrated                 over_18      413          413          0.32143             0.30757 0.04946 0.02791 0.98349
+        Logistic_calibrated             wickets_0_1      414          836          0.77312             0.75870 0.07666 0.03182 0.95263
+        Logistic_calibrated             wickets_2_3      609         1404          0.57152             0.55444 0.09747 0.03193 0.94364
+        Logistic_calibrated          wickets_4_plus      525         1546          0.27286             0.26411 0.05586 0.01773 0.97391
+        Logistic_calibrated     public_distance_0_1      152          229          0.55601             0.49243 0.23879 0.13344 0.66258
+        Logistic_calibrated     public_distance_2_5      266          517          0.55686             0.52014 0.21388 0.05858 0.72389
+        Logistic_calibrated    public_distance_6_10      324          572          0.56446             0.54314 0.15034 0.04744 0.86425
+        Logistic_calibrated public_distance_over_10      694         2468          0.48882             0.48521 0.02504 0.01508 0.99506
+        Logistic_calibrated         public_within_5      306          746          0.55660             0.51157 0.22157 0.06868 0.70540
+GradientBoosting_calibrated                  over_5      759          759          0.63240             0.61953 0.08152 0.02470 0.95828
+GradientBoosting_calibrated                  over_8      720          720          0.54585             0.53578 0.08341 0.03140 0.95803
+GradientBoosting_calibrated                 over_10      684          684          0.50446             0.49206 0.08442 0.02787 0.95708
+GradientBoosting_calibrated                 over_12      648          648          0.46918             0.45852 0.07628 0.02099 0.96469
+GradientBoosting_calibrated                 over_15      562          562          0.41141             0.39504 0.06793 0.02941 0.97226
+GradientBoosting_calibrated                 over_18      413          413          0.31873             0.30757 0.05116 0.03810 0.98145
+GradientBoosting_calibrated             wickets_0_1      414          836          0.76557             0.75870 0.07904 0.01504 0.94798
+GradientBoosting_calibrated             wickets_2_3      609         1404          0.57136             0.55444 0.09579 0.02531 0.94486
+GradientBoosting_calibrated          wickets_4_plus      525         1546          0.27538             0.26411 0.05762 0.02347 0.97158
+GradientBoosting_calibrated     public_distance_0_1      152          229          0.57189             0.49243 0.23565 0.10435 0.66587
+GradientBoosting_calibrated     public_distance_2_5      266          517          0.56022             0.52014 0.21365 0.05268 0.72583
+GradientBoosting_calibrated    public_distance_6_10      324          572          0.55827             0.54314 0.14953 0.03391 0.86436
+GradientBoosting_calibrated public_distance_over_10      694         2468          0.48668             0.48521 0.02646 0.01964 0.99436
+GradientBoosting_calibrated         public_within_5      306          746          0.56383             0.51157 0.22045 0.06627 0.70952
+
+==========================================================================================
+D. FRANCHISE PROBABILITY TRANSFER
+==========================================================================================
+group                       model  matches  binary_brier  binary_logloss     AUC     ECE  calibration_slope
+  bbl         Logistic_calibrated       99       0.11444         0.36392 0.92398 0.07640            1.04150
+  bbl GradientBoosting_calibrated       99       0.12611         0.39633 0.91183 0.09521            1.12567
+  ipl         Logistic_calibrated      206       0.11817         0.36530 0.92787 0.07692            0.96513
+  ipl GradientBoosting_calibrated      206       0.12186         0.38168 0.92463 0.09043            1.12936
+  wbb         Logistic_calibrated      102       0.13181         0.40965 0.90857 0.08508            0.98968
+  wbb GradientBoosting_calibrated      102       0.12713         0.39147 0.90769 0.05050            1.08236
+  wpl         Logistic_calibrated       66       0.12237         0.37260 0.94942 0.13248            1.17596
+  wpl GradientBoosting_calibrated       66       0.11446         0.35241 0.94236 0.10323            1.20877
+
+Completed: State and competition calibration | Elapsed: 0.36 seconds
+
+==========================================================================================
+STAGE 13/14 — Generating probability reliability diagrams
+==========================================================================================
+Creating reliability figures: 100%
+ 5/5 [00:03<00:00,  1.67figure/s]
+
+
+Completed: Reliability figures | Elapsed: 3.56 seconds
+
+==========================================================================================
+STAGE 14/14 — Final verification and export
+==========================================================================================
+Verifying saved predictions: 100%
+ 3/3 [00:00<00:00, 119.94cohort/s]
+
+==========================================================================================
+E. PROBABILITY SKILL RELATIVE TO TRAINING PRIOR
+==========================================================================================
+        dataset    group                       model  binary_brier_skill  multiclass_brier_skill  binary_logloss_improvement  multiclass_logloss_improvement
+ franchise_test balanced                       Prior            0.000000                0.000000                    0.000000                        0.000000
+ franchise_test balanced                    Logistic            0.525003                0.502556                    0.330073                        0.326279
+ franchise_test balanced         Logistic_calibrated            0.531604                0.508908                    0.335000                        0.331141
+ franchise_test balanced            GradientBoosting            0.522590                0.499433                    0.326439                        0.322458
+ franchise_test balanced GradientBoosting_calibrated            0.528945                0.505716                    0.332395                        0.328345
+historical_test balanced                       Prior            0.000000                0.000000                    0.000000                        0.000000
+historical_test balanced                    Logistic            0.694208                0.675566                    0.452336                        0.448779
+historical_test balanced         Logistic_calibrated            0.692916                0.674301                    0.451324                        0.447773
+historical_test balanced            GradientBoosting            0.676588                0.658516                    0.438121                        0.434667
+historical_test balanced GradientBoosting_calibrated            0.675350                0.657266                    0.436801                        0.433365
+     later_test balanced                       Prior            0.000000                0.000000                    0.000000                        0.000000
+     later_test balanced                    Logistic            0.698550                0.685432                    0.463473                        0.461016
+     later_test balanced         Logistic_calibrated            0.697580                0.684465                    0.462847                        0.460394
+     later_test balanced            GradientBoosting            0.695563                0.682740                    0.460692                        0.458242
+     later_test balanced GradientBoosting_calibrated            0.694947                0.681984                    0.458190                        0.455754
+
+==========================================================================================
+F. REGULATION TIE PROBABILITY AUDIT
+==========================================================================================
+        dataset  matches  tied_matches  mean_predicted_tie  observed_tie_rate  tie_brier
+historical_test     1741            15            0.011204           0.007907   0.007855
+     later_test      763             4            0.011204           0.005315   0.005321
+ franchise_test      473             5            0.011204           0.012354   0.012203
+
+Completed: Final verification | Elapsed: 0.05 seconds
+Generating output SHA256 fingerprints: 100%
+ 28/28 [00:00<00:00, 912.85file/s]
+
+==========================================================================================
+PART 16B COMPLETED SUCCESSFULLY
+==========================================================================================
+Previous resource models retrained: 0
+New probability model families: 2
+Probability calibration year: 2023
+Training matches: 2056
+Calibration matches: 520
+Historical test matches: 1741
+Later test matches: 763
+External franchise matches: 473
+Predictor variables: 20
+Tie method: Smoothed training tie probability
+Chronological split verified: TRUE
+Match-ID separation verified: TRUE
+Probability normalisation verified: TRUE
+Public par excluded from predictors: TRUE
+H4 excluded from predictors: TRUE
+
+==========================================================================================
+FINAL RESULTS — SEND THIS SECTION FOR SCIENTIFIC INTERPRETATION
+==========================================================================================
+
+--------------------------------------------------------------------------------
+HISTORICAL_TEST
+--------------------------------------------------------------------------------
+
+Model: Prior
+Binary Brier: 0.250144
+Binary log loss: 0.693446
+AUC: 0.5
+Accuracy (%): 52.5015
+ECE: 0.027737
+Calibration intercept: nan
+Calibration slope: nan
+Multiclass Brier: 0.508076
+Multiclass log loss: 0.734637
+
+Model: Logistic
+Binary Brier: 0.076492
+Binary log loss: 0.24111
+AUC: 0.96458
+Accuracy (%): 89.232
+ECE: 0.016894
+Calibration intercept: -0.220726
+Calibration slope: 1.099903
+Multiclass Brier: 0.164837
+Multiclass log loss: 0.285858
+
+Model: Logistic_calibrated
+Binary Brier: 0.076815
+Binary log loss: 0.242122
+AUC: 0.96458
+Accuracy (%): 89.0946
+ECE: 0.021008
+Calibration intercept: -0.27662
+Calibration slope: 1.103898
+Multiclass Brier: 0.16548
+Multiclass log loss: 0.286864
+
+Model: GradientBoosting
+Binary Brier: 0.080899
+Binary log loss: 0.255325
+AUC: 0.960152
+Accuracy (%): 88.6069
+ECE: 0.015082
+Calibration intercept: -0.191612
+Calibration slope: 0.953258
+Multiclass Brier: 0.1735
+Multiclass log loss: 0.299969
+
+Model: GradientBoosting_calibrated
+Binary Brier: 0.081209
+Binary log loss: 0.256645
+AUC: 0.960152
+Accuracy (%): 88.3913
+ECE: 0.019811
+Calibration intercept: -0.23663
+Calibration slope: 1.096031
+Multiclass Brier: 0.174135
+Multiclass log loss: 0.301272
+
+--------------------------------------------------------------------------------
+LATER_TEST
+--------------------------------------------------------------------------------
+
+Model: Prior
+Binary Brier: 0.252539
+Binary log loss: 0.698254
+AUC: 0.5
+Accuracy (%): 50.2313
+ECE: 0.05044
+Calibration intercept: nan
+Calibration slope: nan
+Multiclass Brier: 0.510288
+Multiclass log loss: 0.729623
+
+Model: Logistic
+Binary Brier: 0.076128
+Binary log loss: 0.234781
+AUC: 0.965561
+Accuracy (%): 88.8992
+ECE: 0.020862
+Calibration intercept: -0.123491
+Calibration slope: 1.108626
+Multiclass Brier: 0.16052
+Multiclass log loss: 0.268607
+
+Model: Logistic_calibrated
+Binary Brier: 0.076373
+Binary log loss: 0.235407
+AUC: 0.965561
+Accuracy (%): 88.7211
+ECE: 0.020212
+Calibration intercept: -0.179518
+Calibration slope: 1.112449
+Multiclass Brier: 0.161014
+Multiclass log loss: 0.26923
+
+Model: GradientBoosting
+Binary Brier: 0.076882
+Binary log loss: 0.237563
+AUC: 0.964486
+Accuracy (%): 88.4987
+ECE: 0.013238
+Calibration intercept: -0.111431
+Calibration slope: 1.011673
+Multiclass Brier: 0.161894
+Multiclass log loss: 0.271381
+
+Model: GradientBoosting_calibrated
+Binary Brier: 0.077038
+Binary log loss: 0.240064
+AUC: 0.964486
+Accuracy (%): 88.4698
+ECE: 0.021236
+Calibration intercept: -0.157781
+Calibration slope: 1.162541
+Multiclass Brier: 0.16228
+Multiclass log loss: 0.273869
+
+--------------------------------------------------------------------------------
+FRANCHISE_TEST
+--------------------------------------------------------------------------------
+
+Model: Prior
+Binary Brier: 0.259818
+Binary log loss: 0.712868
+AUC: 0.5
+Accuracy (%): 43.3314
+ECE: 0.119438
+Calibration intercept: nan
+Calibration slope: nan
+Multiclass Brier: 0.53139
+Multiclass log loss: 0.770759
+
+Model: Logistic
+Binary Brier: 0.123413
+Binary log loss: 0.382795
+AUC: 0.926545
+Accuracy (%): 82.3024
+ECE: 0.098119
+Calibration intercept: 0.898605
+Calibration slope: 1.003194
+Multiclass Brier: 0.264337
+Multiclass log loss: 0.444481
+
+Model: Logistic_calibrated
+Binary Brier: 0.121698
+Binary log loss: 0.377867
+AUC: 0.926545
+Accuracy (%): 82.3909
+ECE: 0.092565
+Calibration intercept: 0.848134
+Calibration slope: 1.006398
+Multiclass Brier: 0.260962
+Multiclass log loss: 0.439618
+
+Model: GradientBoosting
+Binary Brier: 0.12404
+Binary log loss: 0.386429
+AUC: 0.921455
+Accuracy (%): 81.381
+ECE: 0.08923
+Calibration intercept: 0.781463
+Calibration slope: 0.970047
+Multiclass Brier: 0.265997
+Multiclass log loss: 0.448302
+
+Model: GradientBoosting_calibrated
+Binary Brier: 0.122389
+Binary log loss: 0.380473
+AUC: 0.921455
+Accuracy (%): 81.6886
+ECE: 0.083603
+Calibration intercept: 0.736441
+Calibration slope: 1.114781
+Multiclass Brier: 0.262658
+Multiclass log loss: 0.442414
+
+==========================================================================================
+OUTPUT DIRECTORY
+==========================================================================================
+/kaggle/working/Part16B_4y84q3wf
+Total execution time: 8.75 seconds
+
+INDIVIDUAL OUTPUT FILES
+01_cohort_inventory.csv | 0.34 KB
+/kaggle/working/Part16B_4y84q3wf/01_cohort_inventory.csv
+02_feature_names.json | 0.45 KB
+/kaggle/working/Part16B_4y84q3wf/02_feature_names.json
+03_logistic_model.joblib | 2.89 KB
+/kaggle/working/Part16B_4y84q3wf/03_logistic_model.joblib
+04_logistic_coefficients.csv | 1.01 KB
+/kaggle/working/Part16B_4y84q3wf/04_logistic_coefficients.csv
+05_gradient_boosting_model.joblib | 386.39 KB
+/kaggle/working/Part16B_4y84q3wf/05_gradient_boosting_model.joblib
+06_tie_probability_model.joblib | 0.2 KB
+/kaggle/working/Part16B_4y84q3wf/06_tie_probability_model.joblib
+07_calibration_parameters.csv | 0.13 KB
+/kaggle/working/Part16B_4y84q3wf/07_calibration_parameters.csv
+08_probability_calibrators.joblib | 1.23 KB
+/kaggle/working/Part16B_4y84q3wf/08_probability_calibrators.joblib
+09_predictions_franchise_test.csv | 955.74 KB
+/kaggle/working/Part16B_4y84q3wf/09_predictions_franchise_test.csv
+09_predictions_historical_test.csv | 2941.93 KB
+/kaggle/working/Part16B_4y84q3wf/09_predictions_historical_test.csv
+09_predictions_later_test.csv | 1330.16 KB
+/kaggle/working/Part16B_4y84q3wf/09_predictions_later_test.csv
+10_probability_performance.csv | 16.46 KB
+/kaggle/working/Part16B_4y84q3wf/10_probability_performance.csv
+11_reliability_bins.csv | 60.64 KB
+/kaggle/working/Part16B_4y84q3wf/11_reliability_bins.csv
+12_state_calibration.csv | 10.9 KB
+/kaggle/working/Part16B_4y84q3wf/12_state_calibration.csv
+13_reliability_franchise_test_balanced.pdf | 16.88 KB
+/kaggle/working/Part16B_4y84q3wf/13_reliability_franchise_test_balanced.pdf
+13_reliability_franchise_test_balanced.png | 236.54 KB
+/kaggle/working/Part16B_4y84q3wf/13_reliability_franchise_test_balanced.png
+13_reliability_historical_test_balanced.pdf | 16.87 KB
+/kaggle/working/Part16B_4y84q3wf/13_reliability_historical_test_balanced.pdf
+13_reliability_historical_test_balanced.png | 224.73 KB
+/kaggle/working/Part16B_4y84q3wf/13_reliability_historical_test_balanced.png
+13_reliability_later_test_balanced.pdf | 16.69 KB
+/kaggle/working/Part16B_4y84q3wf/13_reliability_later_test_balanced.pdf
+13_reliability_later_test_balanced.png | 229.04 KB
+/kaggle/working/Part16B_4y84q3wf/13_reliability_later_test_balanced.png
+13_reliability_later_test_female.pdf | 16.88 KB
+/kaggle/working/Part16B_4y84q3wf/13_reliability_later_test_female.pdf
+13_reliability_later_test_female.png | 225.48 KB
+/kaggle/working/Part16B_4y84q3wf/13_reliability_later_test_female.png
+13_reliability_later_test_male.pdf | 16.88 KB
+/kaggle/working/Part16B_4y84q3wf/13_reliability_later_test_male.pdf
+13_reliability_later_test_male.png | 229.17 KB
+/kaggle/working/Part16B_4y84q3wf/13_reliability_later_test_male.png
+14_probability_skill_scores.csv | 5.54 KB
+/kaggle/working/Part16B_4y84q3wf/14_probability_skill_scores.csv
+15_manifest.json | 2.82 KB
+/kaggle/working/Part16B_4y84q3wf/15_manifest.json
+16_execution_times.csv | 0.56 KB
+/kaggle/working/Part16B_4y84q3wf/16_execution_times.csv
+README.txt | 1.74 KB
+/kaggle/working/Part16B_4y84q3wf/README.txt
+SHA256SUMS.txt | 2.67 KB
+/kaggle/working/Part16B_4y84q3wf/SHA256SUMS.txt
+
+No ZIP archive created.
+All saved predictions are ready for Part 16C.
+READY FOR SCIENTIFIC INTERPRETATION.
+==========================================================================================

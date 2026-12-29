@@ -1,0 +1,16 @@
+rule,sample,metric,estimate,bootstrap_low,bootstrap_high,dyadic_low,dyadic_high
+H2,exact_wickets,matched_scale_rmse_gain,0.018034,-0.604850,0.631801,-0.678093,0.714161
+H2,exact_wickets,observed_delta,1.591133,-0.787918,3.949171,-1.455760,4.638027
+H2,exact_wickets,expected_delta,2.390122,1.250725,3.659642,1.013251,3.766993
+H2,within_1_wicket,matched_scale_rmse_gain,0.520853,0.022246,1.022051,-0.060715,1.102421
+H2,within_1_wicket,observed_delta,1.877257,0.631789,3.132695,0.334972,3.419541
+H2,within_1_wicket,expected_delta,1.577394,1.026118,2.173500,0.978698,2.176090
+H2,within_2_wickets,matched_scale_rmse_gain,0.936873,0.442219,1.422346,0.417726,1.456020
+H2,within_2_wickets,observed_delta,1.950966,0.849655,3.050421,0.656517,3.245415
+H2,within_2_wickets,expected_delta,1.744845,1.193848,2.361129,1.224344,2.265345
+H2,within_3_wickets,matched_scale_rmse_gain,1.245709,0.723399,1.748756,0.658444,1.832973
+H2,within_3_wickets,observed_delta,1.979950,1.011089,2.971159,0.860961,3.098939
+H2,within_3_wickets,expected_delta,1.622232,1.135983,2.171660,1.152976,2.091488
+H2,different_wickets,matched_scale_rmse_gain,1.237066,0.654832,1.804167,0.552155,1.921976
+H2,different_wickets,observed_delta,2.247634,1.333012,3.210582,1.356518,3.138749
+H2,different_wickets,expected_delta,1.345519,0.913512,1.806756,0.972238,1.718801

@@ -1,0 +1,522 @@
+Part 16E | Stage 12/12: 100%
+ 12/12 [00:10<00:00,  1.14stage/s]
+===============================================================================================
+PART 16E — FINAL ROBUSTNESS AND WICKET-STATE STANDARDISATION
+===============================================================================================
+Output directory /kaggle/working/Part16E_ghhkgubm
+Bootstrap replications 10000
+Random seed 16052026
+Previous model training disabled
+Previous experimental outputs preserved
+
+===============================================================================================
+STAGE 1/12 — Locating existing Part 16C and Part 16D results
+===============================================================================================
+Searching Kaggle storage: 100%
+ 2/2 [00:00<00:00, 119.41location/s]
+Part 16D source /kaggle/working/Part16D_a4oxdddv/18_matched_checkpoint_audit.csv
+Part 16C source /kaggle/working/Part16C_ruevo22p/03_checkpoint_regret_audit.csv
+Completed | 0.02 seconds
+
+===============================================================================================
+STAGE 2/12 — Verifying saved results and linking team information
+===============================================================================================
+Verifying SHA256 fingerprints: 100%
+ 2/2 [00:00<00:00, 37.28file/s]
+Part16D verified
+33db24de0e86cf1015588e4ef26b38648e048b65f09390f62960bbd419933447
+Part16C verified
+9a1b6bcce6d9eca7135d80bb9db51d1ea32bfa9a169164ecbd5f2d6f3de65d3b
+Checking matched source records: 100%
+ 2/2 [00:00<00:00, 35.33rule/s]
+H1 | Matches 763 | Checkpoints 3807 | Exact wicket matches 669 | VERIFIED
+H2 | Matches 763 | Checkpoints 3807 | Exact wicket matches 669 | VERIFIED
+Unique country/team identifiers 105
+Identifiers ['argentina', 'australia', 'austria', 'bahamas', 'bahrain', 'bangladesh', 'belgium', 'belize', 'bermuda', 'bhutan', 'botswana', 'brazil', 'bulgaria', 'cambodia', 'cameroon', 'canada', 'cayman islands', 'chile', 'china', 'cook islands', 'costa rica', 'croatia', 'cyprus', 'czech republic', 'denmark', 'england', 'estonia', 'eswatini', 'falkland islands', 'fiji', 'finland', 'france', 'gambia', 'germany', 'ghana', 'gibraltar', 'greece', 'guernsey', 'hong kong', 'hungary', 'india', 'indonesia', 'ireland', 'isle of man', 'israel', 'italy', 'ivory coast', 'japan', 'jersey', 'kenya', 'kuwait', 'lesotho', 'luxembourg', 'malawi', 'malaysia', 'maldives', 'mali', 'malta', 'mexico', 'mongolia', 'mozambique', 'myanmar', 'namibia', 'nepal', 'netherlands', 'new zealand', 'nigeria', 'norway', 'oman', 'pakistan', 'panama', 'papua new guinea', 'peru', 'philippines', 'portugal', 'qatar', 'romania', 'rwanda', 'samoa', 'saudi arabia', 'scotland', 'serbia', 'seychelles', 'sierra leone', 'singapore', 'slovenia', 'south africa', 'south korea', 'spain', 'sri lanka', 'st helena', 'suriname', 'sweden', 'switzerland', 'tanzania', 'thailand', 'turkey', 'uganda', 'united arab emirates', 'united states of america', 'uzbekistan', 'vanuatu', 'west indies', 'zambia', 'zimbabwe']
+Completed | 0.61 seconds
+
+===============================================================================================
+STAGE 3/12 — Constructing wicket-difference distributions
+===============================================================================================
+Assessing wicket-state composition: 100%
+ 3/3 [00:00<00:00, 52.95group/s]
+
+ABSOLUTE WICKET DIFFERENCES
+   group  absolute_wicket_difference  matches  checkpoints  checkpoint_pct  weighted_exposure_pct  switches  mean_over  mean_first_wickets  mean_chase_wickets
+balanced                           0      376          669       17.572892              16.964703        69   9.261850            2.476179            2.476179
+balanced                           1      552         1271       33.385868              33.091429       133   9.557908            2.618396            2.617465
+balanced                           2      486          851       22.353559              22.456000        62  10.033198            2.838256            2.972304
+balanced                           3      323          513       13.475177              14.017306        37  10.510423            3.059970            3.294116
+balanced                           4      181          263        6.908327               7.168836         8  11.191597            3.152804            4.393208
+balanced                           5      101          134        3.519832               3.447755         1  12.042979            2.637551            5.799515
+balanced                           6       52           68        1.786183               1.751520         0  13.358512            2.172432            7.134419
+balanced                           7       27           32        0.840557               0.865979         0  13.939901            1.571749            7.592596
+balanced                           8        6            6        0.157604               0.236472         0  10.844420            0.751829            8.751829
+Completed | 0.07 seconds
+
+===============================================================================================
+STAGE 4/12 — Evaluating wicket restrictions and competition sensitivity
+===============================================================================================
+Evaluating wicket restrictions: 100%
+ 2/2 [00:00<00:00,  7.34rule/s]
+
+H2 WICKET-RESTRICTION RESULTS
+            sample  matches  checkpoints  switches  rmse_gain  matched_scale_rmse_gain  observed_delta  expected_delta
+     exact_wickets      376          669        69   0.487319                 0.018034        1.591133        2.390122
+   within_1_wicket      599         1940       202   1.335009                 0.520853        1.877257        1.577394
+  within_2_wickets      702         2791       264   1.557522                 0.936873        1.950966        1.744845
+  within_3_wickets      745         3304       301   2.056688                 1.245709        1.979950        1.622232
+ different_wickets      753         3138       241   1.859896                 1.237066        2.247634        1.345519
+             gap_1      552         1271       133   1.242442                 0.544602        2.185198        1.213925
+             gap_2      486          851        62   1.734446                 1.215219        2.324066        1.686602
+        gap_3_plus      413         1016        46   2.223460                 1.468959        1.092786        0.992078
+chase_more_wickets      508         1864       130   0.730581                 0.494548        1.586945        1.697963
+first_more_wickets      444         1274       111   2.262307                 1.267633        4.306253        1.261310
+
+EXACT WICKET MATCHING BY COMPETITION
+rule    group  matches  checkpoints  matched_scale_rmse_gain  observed_delta  expected_delta
+  H1 balanced      376          669                 0.112451        2.027060        2.589449
+  H1   female      161          296                 0.053647        1.573499        2.620725
+  H1     male      215          373                 0.161819        2.480620        2.558173
+  H2 balanced      376          669                 0.018034        1.591133        2.390122
+  H2   female      161          296                -0.180646        1.728778        2.807838
+  H2     male      215          373                 0.182558        1.453488        1.972406
+Completed | 0.28 seconds
+
+===============================================================================================
+STAGE 5/12 — Running 10,000 restricted-sample paired match bootstraps
+===============================================================================================
+Preparing restricted match statistics: 100%
+ 2/2 [00:00<00:00, 26.32rule/s]
+Restricted paired bootstrap: 100%
+ 40/40 [00:00<00:00, 66.00batch/s]
+Summarising bootstrap uncertainty: 100%
+ 6/6 [00:00<00:00, 36.70comparison/s]
+
+PRIMARY H2 RESTRICTED-SAMPLE BOOTSTRAP
+           sample                  metric  estimate       low     high  bootstrap_se
+    exact_wickets               rmse_gain  0.487319 -0.561802 1.523050      0.527626
+    exact_wickets matched_scale_rmse_gain  0.018034 -0.604850 0.631801      0.321846
+    exact_wickets          observed_delta  1.591133 -0.787918 3.949171      1.201645
+    exact_wickets          expected_delta  2.390122  1.250725 3.659642      0.617113
+  within_1_wicket               rmse_gain  1.335009  0.353215 2.279921      0.492386
+  within_1_wicket matched_scale_rmse_gain  0.520853  0.022246 1.022051      0.258734
+  within_1_wicket          observed_delta  1.877257  0.631789 3.132695      0.642328
+  within_1_wicket          expected_delta  1.577394  1.026118 2.173500      0.293538
+ within_2_wickets               rmse_gain  1.557522  0.646015 2.450923      0.463808
+ within_2_wickets matched_scale_rmse_gain  0.936873  0.442219 1.422346      0.250429
+ within_2_wickets          observed_delta  1.950966  0.849655 3.050421      0.561102
+ within_2_wickets          expected_delta  1.744845  1.193848 2.361129      0.298764
+ within_3_wickets               rmse_gain  2.056688  1.155404 2.926648      0.451730
+ within_3_wickets matched_scale_rmse_gain  1.245709  0.723399 1.748756      0.261085
+ within_3_wickets          observed_delta  1.979950  1.011089 2.971159      0.501176
+ within_3_wickets          expected_delta  1.622232  1.135983 2.171660      0.264501
+different_wickets               rmse_gain  1.859896  0.917016 2.786843      0.480816
+different_wickets matched_scale_rmse_gain  1.237066  0.654832 1.804167      0.294504
+different_wickets          observed_delta  2.247634  1.333012 3.210582      0.479046
+different_wickets          expected_delta  1.345519  0.913512 1.806756      0.227078
+
+EXACT MINUS DIFFERENT WICKET STATES
+rule    group                      contrast                  metric  estimate  bootstrap_se       low      high  replications
+  H2 balanced exact_minus_different_wickets               rmse_gain -1.372576      0.607735 -2.565712 -0.179443         10000
+  H2 balanced exact_minus_different_wickets matched_scale_rmse_gain -1.219032      0.386034 -1.970187 -0.455566         10000
+  H2 balanced exact_minus_different_wickets          observed_delta -0.656500      1.206591 -3.006479  1.687047         10000
+  H2 balanced exact_minus_different_wickets          expected_delta  1.044603      0.636050 -0.144311  2.327234         10000
+
+These are nominal paired match-bootstrap intervals.
+Positive draw fractions describe resampling stability.
+Completed | 0.98 seconds
+
+===============================================================================================
+STAGE 6/12 — Standardising forecast and chase wicket-state distributions
+===============================================================================================
+Standardising wicket distributions: 100%
+ 24/24 [00:01<00:00, 16.64specification/s]
+
+H2 COMMON-SUPPORT STANDARDISATION
+ definition  minimum_matches  supported_cells  forecast_coverage_pct  decision_coverage_pct  rmse_gain  matched_scale_rmse_gain  observed_delta  expected_delta
+      exact                1              102              99.975272              98.436361   1.702575                 1.100352        2.024004        1.447366
+      exact                5               79              97.207525              94.945006   1.704156                 1.080743        2.000435        1.470816
+      exact               10               71              95.460301              91.376269   1.603707                 1.052129        1.901880        1.364981
+      exact               20               54              88.514202              82.327305   1.434401                 0.763603        1.904858        1.313953
+three_bands                1               36             100.000000             100.000000   1.758258                 1.169474        1.958805        1.432095
+three_bands                5               34              99.798113              99.930982   1.758097                 1.167913        1.960427        1.433272
+three_bands               10               33              99.446000              99.782312   1.748401                 1.162687        1.963122        1.435289
+three_bands               20               30              97.767678              97.437066   1.508544                 0.910526        1.872055        1.360465
+ four_bands                1               46              99.975272             100.000000   1.718152                 1.079059        2.037527        1.489598
+ four_bands                5               40              98.730560              98.954058   1.640399                 1.001677        2.016953        1.480198
+ four_bands               10               39              98.236000              98.830418   1.642698                 1.001348        1.992794        1.496199
+ four_bands               20               35              96.343548              96.741112   1.634825                 0.970346        1.999868        1.503106
+
+Standardisation compares common marginal state distributions.
+It does not require the two innings to have identical wickets within every match.
+Completed | 1.50 seconds
+
+===============================================================================================
+STAGE 7/12 — Estimating shared-country uncertainty for restricted samples
+===============================================================================================
+Country-dyadic uncertainty: 100%
+ 36/36 [00:00<00:00, 57.46analysis/s]
+
+H2 COUNTRY-DYADIC INTERVALS
+           sample                  metric  matches  countries  estimate       se       low     high    status
+    exact_wickets               rmse_gain      376        104  0.487319 0.720067 -0.940765 1.915403 estimated
+    exact_wickets matched_scale_rmse_gain      376        104  0.018034 0.351001 -0.678093 0.714161 estimated
+    exact_wickets          observed_delta      376        104  1.591133 1.536302 -1.455760 4.638027 estimated
+    exact_wickets          expected_delta      376        104  2.390122 0.694245  1.013251 3.766993 estimated
+different_wickets               rmse_gain      753        105  1.859896 0.684135  0.503231 3.216560 estimated
+different_wickets matched_scale_rmse_gain      753        105  1.237066 0.345385  0.552155 1.921976 estimated
+different_wickets          observed_delta      753        105  2.247634 0.449369  1.356518 3.138749 estimated
+different_wickets          expected_delta      753        105  1.345519 0.188237  0.972238 1.718801 estimated
+      all_matched               rmse_gain      763        105  1.891210 0.680594  0.541568 3.240853 estimated
+      all_matched matched_scale_rmse_gain      763        105  1.230224 0.311478  0.612552 1.847896 estimated
+      all_matched          observed_delta      763        105  1.996730 0.516481  0.972529 3.020931 estimated
+      all_matched          expected_delta      763        105  1.515456 0.220085  1.079021 1.951892 estimated
+Non-positive variance estimates 0
+Intervals are nominal and conditional on the frozen fitted models.
+Completed | 0.63 seconds
+
+===============================================================================================
+STAGE 8/12 — Assessing sensitivity to individual cricket countries
+===============================================================================================
+Country omission samples: 100%
+ 6/6 [00:03<00:00,  1.65sample/s]
+
+H2 COUNTRY OMISSION RANGES
+rule          sample                  metric  countries_omitted   minimum  maximum  positive_estimates  negative_estimates  largest_absolute_change most_influential_country
+  H2     all_matched               rmse_gain                105  1.597217 2.208185                 105                   0                 0.316974                 pakistan
+  H2     all_matched matched_scale_rmse_gain                105  1.042577 1.374970                 105                   0                 0.187647                hong kong
+  H2     all_matched          observed_delta                105  1.733480 2.204023                 105                   0                 0.263250                  romania
+  H2     all_matched          expected_delta                105  1.376416 1.599728                 105                   0                 0.139040                  romania
+  H2   exact_wickets               rmse_gain                104  0.207558 0.847284                 104                   0                 0.359965             south africa
+  H2   exact_wickets matched_scale_rmse_gain                104 -0.113906 0.257404                  69                  35                 0.239370                indonesia
+  H2   exact_wickets          observed_delta                104  0.725575 2.356577                 104                   0                 0.865558                   rwanda
+  H2   exact_wickets          expected_delta                104  1.936817 2.601835                 104                   0                 0.453304              netherlands
+  H2 within_1_wicket               rmse_gain                105  1.088558 1.625274                 105                   0                 0.290265             south africa
+  H2 within_1_wicket matched_scale_rmse_gain                105  0.374272 0.644295                 105                   0                 0.146581                hong kong
+  H2 within_1_wicket          observed_delta                105  1.545439 2.246969                 105                   0                 0.369713              new zealand
+  H2 within_1_wicket          expected_delta                105  1.414410 1.671490                 105                   0                 0.162984                  namibia
+Completed | 3.76 seconds
+
+===============================================================================================
+STAGE 9/12 — Assessing dependence on individual match stages
+===============================================================================================
+Omitting individual completed overs: 100%
+ 36/36 [00:00<00:00, 61.34analysis/s]
+
+H2 LEAVE-ONE-OVER-OUT RESULTS
+         sample  omitted_over  matches  checkpoints  matched_scale_rmse_gain  observed_delta  expected_delta
+    all_matched             5      724         3044                 1.065142        1.804623        1.227235
+    all_matched             8      763         3083                 1.195723        1.900323        1.622930
+    all_matched            10      763         3119                 1.234340        1.935372        1.393660
+    all_matched            12      763         3155                 1.188312        2.319788        1.534786
+    all_matched            15      763         3243                 1.154061        2.047556        1.694982
+    all_matched            18      763         3391                 1.205879        2.064604        1.681743
+  exact_wickets             5      292          480                 0.046446        1.969004        1.344849
+  exact_wickets             8      337          529                 0.097622        2.354943        2.544536
+  exact_wickets            10      352          563                -0.043278        1.757675        2.332271
+  exact_wickets            12      358          557                -0.017774        2.102729        2.793803
+  exact_wickets            15      362          597                 0.007048        1.251948        2.636787
+  exact_wickets            18      359          619                -0.017506        1.584947        2.529417
+within_1_wicket             5      508         1444                 0.394106        1.763287        1.037507
+within_1_wicket             8      588         1540                 0.397101        1.892361        1.832801
+within_1_wicket            10      593         1591                 0.478960        1.705800        1.547033
+within_1_wicket            12      595         1640                 0.484269        2.485284        1.599190
+within_1_wicket            15      592         1717                 0.484299        2.031250        1.783258
+within_1_wicket            18      589         1768                 0.515557        1.844655        1.672076
+Completed | 0.58 seconds
+
+===============================================================================================
+STAGE 10/12 — Evaluating alternative checkpoint and match weighting
+===============================================================================================
+Alternative weighting specifications: 100%
+ 32/32 [00:00<00:00, 169.48specification/s]
+
+H2 ALTERNATIVE WEIGHTING
+           sample         weighting  women_weight_pct  rmse_gain  matched_scale_rmse_gain  observed_delta  expected_delta
+      all_matched  equal_checkpoint         50.000000   1.186895                 0.733095        2.129042        1.563144
+      all_matched        equal_over         50.000000   1.148176                 0.728386        2.070218        1.420649
+      all_matched      pooled_match         44.167759   1.786725                 1.266495        1.959371        1.487463
+      all_matched pooled_checkpoint         44.602049   1.254551                 0.754283        2.101392        1.545788
+    exact_wickets  equal_checkpoint         50.000000  -0.035688                -0.013182        3.099413        2.498819
+    exact_wickets        equal_over         50.000000   0.084033                 0.100212        2.949254        1.990075
+    exact_wickets      pooled_match         42.819149   0.456845                 0.043432        1.571365        2.330131
+    exact_wickets pooled_checkpoint         44.245142   0.010911                -0.030663        2.989537        2.437924
+  within_1_wicket  equal_checkpoint         50.000000   0.560829                 0.162660        2.970858        1.802899
+  within_1_wicket        equal_over         50.000000   0.529434                 0.199580        2.855948        1.410290
+  within_1_wicket      pooled_match         42.904841   1.160821                 0.499551        1.880913        1.599710
+  within_1_wicket pooled_checkpoint         43.814433   0.554776                 0.145229        2.938144        1.804120
+different_wickets  equal_checkpoint         50.000000   1.454939                 0.899031        1.923663        1.364538
+different_wickets        equal_over         50.000000   1.410821                 0.884938        1.892615        1.268336
+different_wickets      pooled_match         44.090305   1.765387                 1.266798        2.229969        1.326690
+different_wickets pooled_checkpoint         44.678139   1.525681                 0.927312        1.912046        1.355591
+
+Pooled specifications change the competition weighting.
+Equal-checkpoint and equal-over specifications retain equal competition weighting.
+Completed | 0.18 seconds
+
+===============================================================================================
+STAGE 11/12 — Testing directional decision robustness across probability models
+===============================================================================================
+Linking probability-model decisions: 100%
+ 3/3 [00:00<00:00,  7.97rule/s]
+
+PROBABILITY MODEL AGREEMENT ON CHANGED DECISIONS
+rule    group  switches  models_agree_n  raw_agreement_pct  weighted_agreement_pct  mean_absolute_probability_gap
+  H1 balanced       321             279          86.915888               86.874723                       0.075894
+  H2 balanced       310             267          86.129032               86.163610                       0.077154
+  H4 balanced       157             134          85.350318               84.971530                       0.077070
+
+H2 CROSS-MODEL DIRECTIONAL ROBUSTNESS
+ minimum_favoured_probability           category  category_switches  observed_better  observed_worse  observed_contribution  logistic_expected_contribution  boosting_expected_contribution
+                         0.50          both_away                189               51             135               1.876083                        1.826854                        1.792552
+                         0.50       both_towards                 78               42              36              -0.092408                       -0.345079                       -0.361095
+                         0.50 model_disagreement                 43               15              28               0.211099                        0.029678                       -0.031526
+                         0.55          both_away                163               41             120               1.766722                        1.737513                        1.697658
+                         0.55       both_towards                 56               31              25              -0.095894                       -0.317732                       -0.312873
+                         0.55 model_disagreement                 11                3               8               0.065883                        0.007279                       -0.008610
+                         0.60          both_away                130               30              99               1.598200                        1.599440                        1.576950
+                         0.60       both_towards                 41               24              17              -0.103643                       -0.266986                       -0.259217
+                         0.60 model_disagreement                  1                0               1               0.024728                       -0.005145                        0.006594
+                         0.70          both_away                 84               14              70               1.288323                        1.263936                        1.261454
+                         0.70       both_towards                  7                5               2              -0.055475                       -0.064080                       -0.056313
+Completed | 0.40 seconds
+
+===============================================================================================
+STAGE 12/12 — Generating scientific summaries and reproducibility files
+===============================================================================================
+Constructing final robustness summaries: 100%
+ 2/2 [00:00<00:00, 59.83rule/s]
+Writing individual CSV outputs: 100%
+ 20/20 [00:00<00:00, 20.04file/s]
+Completed | 1.05 seconds
+Generating final SHA256 checksums: 100%
+ 23/23 [00:00<00:00, 563.16file/s]
+
+====================================================================================================
+PART 16E — FINAL SCIENTIFIC SUMMARY
+====================================================================================================
+
+A. EXACT WICKET-STATE UNCERTAINTY
+rule        sample                  metric  estimate  bootstrap_low  bootstrap_high  dyadic_low  dyadic_high
+  H1 exact_wickets               rmse_gain  0.581736      -0.492554        1.626523   -0.850117     2.013589
+  H1 exact_wickets matched_scale_rmse_gain  0.112451      -0.599384        0.822318   -0.633853     0.858754
+  H1 exact_wickets          observed_delta  2.027060      -0.380082        4.391119   -1.063114     5.117233
+  H1 exact_wickets          expected_delta  2.589449       1.448809        3.885967    1.225429     3.953469
+  H2 exact_wickets               rmse_gain  0.487319      -0.561802        1.523050   -0.940765     1.915403
+  H2 exact_wickets matched_scale_rmse_gain  0.018034      -0.604850        0.631801   -0.678093     0.714161
+  H2 exact_wickets          observed_delta  1.591133      -0.787918        3.949171   -1.455760     4.638027
+  H2 exact_wickets          expected_delta  2.390122       1.250725        3.659642    1.013251     3.766993
+
+B. H2 WICKET-DIFFERENCE SENSITIVITY
+rule            sample                  metric  estimate  bootstrap_low  bootstrap_high  dyadic_low  dyadic_high
+  H2     exact_wickets matched_scale_rmse_gain  0.018034      -0.604850        0.631801   -0.678093     0.714161
+  H2     exact_wickets          observed_delta  1.591133      -0.787918        3.949171   -1.455760     4.638027
+  H2     exact_wickets          expected_delta  2.390122       1.250725        3.659642    1.013251     3.766993
+  H2   within_1_wicket matched_scale_rmse_gain  0.520853       0.022246        1.022051   -0.060715     1.102421
+  H2   within_1_wicket          observed_delta  1.877257       0.631789        3.132695    0.334972     3.419541
+  H2   within_1_wicket          expected_delta  1.577394       1.026118        2.173500    0.978698     2.176090
+  H2  within_2_wickets matched_scale_rmse_gain  0.936873       0.442219        1.422346    0.417726     1.456020
+  H2  within_2_wickets          observed_delta  1.950966       0.849655        3.050421    0.656517     3.245415
+  H2  within_2_wickets          expected_delta  1.744845       1.193848        2.361129    1.224344     2.265345
+  H2  within_3_wickets matched_scale_rmse_gain  1.245709       0.723399        1.748756    0.658444     1.832973
+  H2  within_3_wickets          observed_delta  1.979950       1.011089        2.971159    0.860961     3.098939
+  H2  within_3_wickets          expected_delta  1.622232       1.135983        2.171660    1.152976     2.091488
+  H2 different_wickets matched_scale_rmse_gain  1.237066       0.654832        1.804167    0.552155     1.921976
+  H2 different_wickets          observed_delta  2.247634       1.333012        3.210582    1.356518     3.138749
+  H2 different_wickets          expected_delta  1.345519       0.913512        1.806756    0.972238     1.718801
+
+C. EXACT VERSUS DIFFERENT WICKET CONTRASTS
+rule    group                      contrast                  metric  estimate  bootstrap_se       low      high  replications
+  H1 balanced exact_minus_different_wickets               rmse_gain -1.423617      0.616758 -2.642242 -0.216073         10000
+  H1 balanced exact_minus_different_wickets matched_scale_rmse_gain -1.270072      0.425975 -2.110030 -0.420252         10000
+  H1 balanced exact_minus_different_wickets          observed_delta -0.114020      1.230256 -2.495910  2.310868         10000
+  H1 balanced exact_minus_different_wickets          expected_delta  1.123598      0.641748 -0.059389  2.431461         10000
+  H2 balanced exact_minus_different_wickets               rmse_gain -1.372576      0.607735 -2.565712 -0.179443         10000
+  H2 balanced exact_minus_different_wickets matched_scale_rmse_gain -1.219032      0.386034 -1.970187 -0.455566         10000
+  H2 balanced exact_minus_different_wickets          observed_delta -0.656500      1.206591 -3.006479  1.687047         10000
+  H2 balanced exact_minus_different_wickets          expected_delta  1.044603      0.636050 -0.144311  2.327234         10000
+
+D. EXACT WICKET RESULTS BY COMPETITION
+   group  matches  checkpoints                  metric  estimate       low     high
+balanced      376          669 matched_scale_rmse_gain  0.018034 -0.604850 0.631801
+balanced      376          669          observed_delta  1.591133 -0.787918 3.949171
+balanced      376          669          expected_delta  2.390122  1.250725 3.659642
+  female      161          296 matched_scale_rmse_gain -0.180646 -1.122502 0.753380
+  female      161          296          observed_delta  1.728778 -2.173996 5.402187
+  female      161          296          expected_delta  2.807838  1.135660 4.782523
+    male      215          373 matched_scale_rmse_gain  0.182558 -0.672906 1.021666
+    male      215          373          observed_delta  1.453488 -1.332680 4.229161
+    male      215          373          expected_delta  1.972406  0.484315 3.623835
+
+E. COMMON-SUPPORT WICKET STANDARDISATION
+ definition  minimum_matches  supported_cells  forecast_coverage_pct  decision_coverage_pct  matched_scale_rmse_gain  observed_delta  expected_delta
+      exact                1              102              99.975272              98.436361                 1.100352        2.024004        1.447366
+      exact                5               79              97.207525              94.945006                 1.080743        2.000435        1.470816
+      exact               10               71              95.460301              91.376269                 1.052129        1.901880        1.364981
+      exact               20               54              88.514202              82.327305                 0.763603        1.904858        1.313953
+three_bands                1               36             100.000000             100.000000                 1.169474        1.958805        1.432095
+three_bands                5               34              99.798113              99.930982                 1.167913        1.960427        1.433272
+three_bands               10               33              99.446000              99.782312                 1.162687        1.963122        1.435289
+three_bands               20               30              97.767678              97.437066                 0.910526        1.872055        1.360465
+ four_bands                1               46              99.975272             100.000000                 1.079059        2.037527        1.489598
+ four_bands                5               40              98.730560              98.954058                 1.001677        2.016953        1.480198
+ four_bands               10               39              98.236000              98.830418                 1.001348        1.992794        1.496199
+ four_bands               20               35              96.343548              96.741112                 0.970346        1.999868        1.503106
+
+F. STANDARDISATION SPECIFICATION RANGES
+rule    group                  metric  specifications  minimum   median  maximum  positive  negative
+  H1 balanced               rmse_gain              48 1.518169 1.934802 3.692673        48         0
+  H1 balanced matched_scale_rmse_gain              48 0.847271 1.328206 3.260879        48         0
+  H1 balanced          observed_delta              48 1.806230 1.977163 3.256213        48         0
+  H1 balanced          expected_delta              48 1.359029 1.618650 1.862726        48         0
+  H2 balanced               rmse_gain              48 1.397801 1.761133 3.412289        48         0
+  H2 balanced matched_scale_rmse_gain              48 0.726903 1.155191 2.980495        48         0
+  H2 balanced          observed_delta              48 1.845389 2.001845 3.394728        48         0
+  H2 balanced          expected_delta              48 1.296681 1.482358 1.800412        48         0
+
+G. FULL MATCHED SAMPLE COUNTRY-DYADIC INTERVALS
+rule                  metric  countries  estimate      low     high    status
+  H1               rmse_gain        105  2.069449 0.761003 3.377895 estimated
+  H1 matched_scale_rmse_gain        105  1.408463 0.802616 2.014310 estimated
+  H1          observed_delta        105  1.959975 0.958241 2.961708 estimated
+  H1          expected_delta        105  1.666663 1.207525 2.125801 estimated
+  H2               rmse_gain        105  1.891210 0.541568 3.240853 estimated
+  H2 matched_scale_rmse_gain        105  1.230224 0.612552 1.847896 estimated
+  H2          observed_delta        105  1.996730 0.972529 3.020931 estimated
+  H2          expected_delta        105  1.515456 1.079021 1.951892 estimated
+
+H. H2 LEAVE-ONE-COUNTRY-OUT RANGES
+         sample                  metric   minimum  maximum most_influential_country
+    all_matched               rmse_gain  1.597217 2.208185                 pakistan
+    all_matched matched_scale_rmse_gain  1.042577 1.374970                hong kong
+    all_matched          observed_delta  1.733480 2.204023                  romania
+    all_matched          expected_delta  1.376416 1.599728                  romania
+  exact_wickets               rmse_gain  0.207558 0.847284             south africa
+  exact_wickets matched_scale_rmse_gain -0.113906 0.257404                indonesia
+  exact_wickets          observed_delta  0.725575 2.356577                   rwanda
+  exact_wickets          expected_delta  1.936817 2.601835              netherlands
+within_1_wicket               rmse_gain  1.088558 1.625274             south africa
+within_1_wicket matched_scale_rmse_gain  0.374272 0.644295                hong kong
+within_1_wicket          observed_delta  1.545439 2.246969              new zealand
+within_1_wicket          expected_delta  1.414410 1.671490                  namibia
+
+I. H2 LEAVE-ONE-OVER-OUT RANGES
+
+Sample all_matched
+index  rmse_gain  matched_scale_rmse_gain  observed_delta  expected_delta
+  min   1.530639                 1.065142        1.804623        1.227235
+  max   1.927227                 1.234340        2.319788        1.694982
+
+Sample exact_wickets
+index  rmse_gain  matched_scale_rmse_gain  observed_delta  expected_delta
+  min  -0.049818                -0.043278        1.251948        1.344849
+  max   0.584601                 0.097622        2.354943        2.793803
+
+Sample within_1_wicket
+index  rmse_gain  matched_scale_rmse_gain  observed_delta  expected_delta
+  min   0.849022                 0.394106        1.705800        1.037507
+  max   1.335507                 0.515557        2.485284        1.832801
+
+J. H2 ALTERNATIVE WEIGHTING
+       sample         weighting  matched_scale_rmse_gain  observed_delta  expected_delta
+  all_matched  equal_checkpoint                 0.733095        2.129042        1.563144
+  all_matched        equal_over                 0.728386        2.070218        1.420649
+  all_matched      pooled_match                 1.266495        1.959371        1.487463
+  all_matched pooled_checkpoint                 0.754283        2.101392        1.545788
+exact_wickets  equal_checkpoint                -0.013182        3.099413        2.498819
+exact_wickets        equal_over                 0.100212        2.949254        1.990075
+exact_wickets      pooled_match                 0.043432        1.571365        2.330131
+exact_wickets pooled_checkpoint                -0.030663        2.989537        2.437924
+
+K. DIRECTIONAL AGREEMENT BETWEEN PROBABILITY MODELS
+rule    group  switches  models_agree_n  raw_agreement_pct  weighted_agreement_pct  mean_absolute_probability_gap
+  H1 balanced       321             279          86.915888               86.874723                       0.075894
+  H2 balanced       310             267          86.129032               86.163610                       0.077154
+  H4 balanced       157             134          85.350318               84.971530                       0.077070
+
+L. H2 DIRECTIONAL DECISION ROBUSTNESS
+ minimum_favoured_probability           category  category_switches  observed_better  observed_worse  observed_contribution  logistic_expected_contribution  boosting_expected_contribution
+                         0.50          both_away                189               51             135               1.876083                        1.826854                        1.792552
+                         0.50       both_towards                 78               42              36              -0.092408                       -0.345079                       -0.361095
+                         0.50 model_disagreement                 43               15              28               0.211099                        0.029678                       -0.031526
+                         0.55          both_away                163               41             120               1.766722                        1.737513                        1.697658
+                         0.55       both_towards                 56               31              25              -0.095894                       -0.317732                       -0.312873
+                         0.55 model_disagreement                 11                3               8               0.065883                        0.007279                       -0.008610
+                         0.60          both_away                130               30              99               1.598200                        1.599440                        1.576950
+                         0.60       both_towards                 41               24              17              -0.103643                       -0.266986                       -0.259217
+                         0.60 model_disagreement                  1                0               1               0.024728                       -0.005145                        0.006594
+                         0.70          both_away                 84               14              70               1.288323                        1.263936                        1.261454
+                         0.70       both_towards                  7                5               2              -0.055475                       -0.064080                       -0.056313
+
+====================================================================================================
+INDIVIDUAL RESEARCH OUTPUT FILES
+====================================================================================================
+01_input_integrity.csv | 0.31 KB
+/kaggle/working/Part16E_ghhkgubm/01_input_integrity.csv
+02_team_identifier_audit.csv | 23.89 KB
+/kaggle/working/Part16E_ghhkgubm/02_team_identifier_audit.csv
+03_absolute_wicket_distribution.csv | 2.43 KB
+/kaggle/working/Part16E_ghhkgubm/03_absolute_wicket_distribution.csv
+04_signed_wicket_distribution.csv | 1.61 KB
+/kaggle/working/Part16E_ghhkgubm/04_signed_wicket_distribution.csv
+05_wicket_restriction_results.csv | 9.08 KB
+/kaggle/working/Part16E_ghhkgubm/05_wicket_restriction_results.csv
+06_restricted_bootstrap_intervals.csv | 14.79 KB
+/kaggle/working/Part16E_ghhkgubm/06_restricted_bootstrap_intervals.csv
+07_exact_vs_different_contrasts.csv | 2.92 KB
+/kaggle/working/Part16E_ghhkgubm/07_exact_vs_different_contrasts.csv
+08_restricted_bootstrap_draws.csv | 7903.46 KB
+/kaggle/working/Part16E_ghhkgubm/08_restricted_bootstrap_draws.csv
+09_wicket_state_standardisation.csv | 54.59 KB
+/kaggle/working/Part16E_ghhkgubm/09_wicket_state_standardisation.csv
+10_common_support_cell_audit.csv | 208.40 KB
+/kaggle/working/Part16E_ghhkgubm/10_common_support_cell_audit.csv
+11_country_dyadic_intervals.csv | 19.88 KB
+/kaggle/working/Part16E_ghhkgubm/11_country_dyadic_intervals.csv
+12_leave_one_country_out.csv | 138.52 KB
+/kaggle/working/Part16E_ghhkgubm/12_leave_one_country_out.csv
+13_country_omission_summary.csv | 2.39 KB
+/kaggle/working/Part16E_ghhkgubm/13_country_omission_summary.csv
+14_leave_one_over_out.csv | 16.49 KB
+/kaggle/working/Part16E_ghhkgubm/14_leave_one_over_out.csv
+15_alternative_weighting.csv | 5.75 KB
+/kaggle/working/Part16E_ghhkgubm/15_alternative_weighting.csv
+16_probability_model_agreement.csv | 0.64 KB
+/kaggle/working/Part16E_ghhkgubm/16_probability_model_agreement.csv
+17_joint_directional_robustness.csv | 11.84 KB
+/kaggle/working/Part16E_ghhkgubm/17_joint_directional_robustness.csv
+18_directional_checkpoint_audit.csv | 1600.80 KB
+/kaggle/working/Part16E_ghhkgubm/18_directional_checkpoint_audit.csv
+19_combined_uncertainty_summary.csv | 4.26 KB
+/kaggle/working/Part16E_ghhkgubm/19_combined_uncertainty_summary.csv
+20_standardisation_specification_ranges.csv | 1.86 KB
+/kaggle/working/Part16E_ghhkgubm/20_standardisation_specification_ranges.csv
+21_manifest.json | 1.82 KB
+/kaggle/working/Part16E_ghhkgubm/21_manifest.json
+22_execution_times.csv | 0.62 KB
+/kaggle/working/Part16E_ghhkgubm/22_execution_times.csv
+README.txt | 3.75 KB
+/kaggle/working/Part16E_ghhkgubm/README.txt
+SHA256SUMS.txt | 2.18 KB
+/kaggle/working/Part16E_ghhkgubm/SHA256SUMS.txt
+
+====================================================================================================
+PART 16E EXECUTION REPORT
+====================================================================================================
+Output directory /kaggle/working/Part16E_ghhkgubm
+Execution time 10.23 seconds
+Total output files 24
+Bootstrap replications 10000
+Previous models refitted 0
+Previous experiments rerun 0
+Non-positive dyadic variance estimates 0
+
+All available robustness analyses completed.
+Individual CSV results saved.
+SHA256 checksums generated.
+No ZIP archive created.
+Previous research outputs preserved.
+PART 16E COMPLETED SUCCESSFULLY.
+====================================================================================================
+276
