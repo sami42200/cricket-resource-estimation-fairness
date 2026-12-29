@@ -1,0 +1,40 @@
+{
+  "experiment": "Part 11A",
+  "description": "Exploratory secondary analysis of recorded adjudication aggregates",
+  "source": "Original Kaggle research notebook Part 9C and manuscript Table III",
+  "source_repository": "https://github.com/sami42200/cricket-resource-estimation-fairness",
+  "source_precision": "Five decimal places for decision metrics, two decimal places for forecasting RMSE",
+  "existing_models_retrained": false,
+  "existing_raw_matches_reprocessed": false,
+  "independent_new_matches": false,
+  "new_confirmatory_test": false,
+  "policy_grid_size_per_format_per_family": 40401,
+  "competitions": [
+    "female",
+    "male"
+  ],
+  "formats": [
+    "T20",
+    "ODI"
+  ],
+  "models": [
+    "Public",
+    "Proportional",
+    "H0",
+    "H1",
+    "H2",
+    "H3"
+  ],
+  "limitations": [
+    "Policy-grid percentages are descriptive shares of specified grid points.",
+    "Grid points are not independent observations.",
+    "These percentages do not estimate real-world policy probabilities.",
+    "Dominance refers to observed aggregate estimates.",
+    "No new sampling confidence intervals can be obtained from marginal aggregates alone.",
+    "Directional contributions are weighted error magnitudes, not unique affected-match counts.",
+    "Aggregate differences cannot identify individual beneficial and harmful decision switches.",
+    "The public table is not proprietary operational DLS.",
+    "New analyses are exploratory."
+  ],
+  "generated_utc": "2026-12-29T10:41:08.549570+00:00"
+}

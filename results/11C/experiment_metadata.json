@@ -1,0 +1,19 @@
+{
+  "experiment": "Part 11C",
+  "source": "Verified Part 9E recorded results",
+  "new_model_training": false,
+  "new_match_processing": false,
+  "new_independent_validation": false,
+  "method": "Quadratic forecasting risk and bounded resource second moments",
+  "rounding_tolerance": 5.1e-06,
+  "limitations": [
+    "RMSE ranges are mathematical bounds.",
+    "The ranges are not confidence intervals.",
+    "The resource fraction is assumed to lie in [0,1].",
+    "The public forecasting surfaces are held fixed.",
+    "The sensitivity grid is not a sample of matches.",
+    "Sampling uncertainty requires match-level predictions.",
+    "Mean fraction recovery is approximate because recorded outputs were rounded.",
+    "No causal interpretation is implied."
+  ]
+}

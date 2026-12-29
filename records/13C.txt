@@ -1,0 +1,131 @@
+==========================================================================================
+ PART 13C — MATCHED RESOURCE MODIFICATION CONTROLS
+==========================================================================================
+
+H4 model fingerprint verified.
+Locked penalty: 0.3
+Model SHA256: a08419c99fec78c619423b8271499c91a00ca1895c79af46fb4639043fe6593e
+
+Historical source fingerprint verified.
+Validation matches: 520
+Validation checkpoints: 2582
+Validation period: 2023
+
+Public surface shape: (6, 10)
+H4 surface shape: (6, 10)
+H4 mean absolute resource displacement: 0.63898704 percentage points
+
+==========================================================================================
+ VALIDATION BASELINES
+==========================================================================================
+Public validation loss: 13.07862146
+H4 validation loss: 12.86451952
+H4 validation disagreement frequency: 3.22612922 %
+H4 resource displacement: 0.63898704 pp
+
+------------------------------------------------------------------------------------------
+CONSTRUCTING CONTROLS FOR H1
+------------------------------------------------------------------------------------------
+Original resource displacement: 7.04462404 pp
+
+------------------------------------------------------------------------------------------
+CONSTRUCTING CONTROLS FOR H2
+------------------------------------------------------------------------------------------
+Original resource displacement: 6.93074863 pp
+
+==========================================================================================
+ 8. VALIDATION TUNING RESULTS
+==========================================================================================
+model  alpha  validation_loss
+   H1   0.00        13.078621
+   H1   0.05        13.004446
+   H1   0.15        12.971673
+   H1   0.30        13.016213
+   H1   0.60        13.203667
+   H1   1.00        13.565685
+   H2   0.00        13.078621
+   H2   0.05        12.944974
+   H2   0.15        12.888487
+   H2   0.30        13.020093
+   H2   0.60        13.129033
+   H2   1.00        13.582685
+
+LOCKED CONTROL CONFIGURATIONS
+      control    alpha  shift_pp  val_switch_pct  val_loss
+     H1_shift 0.090706  0.638987        1.050958 12.905946
+    H1_switch 0.293128  2.064974        3.231643 13.029741
+H1_validation 0.150000  1.056694        1.793984 12.971673
+     H2_shift 0.092196  0.638987        1.270165 12.962713
+    H2_switch 0.299319  2.074506        3.242363 13.020093
+H2_validation 0.150000  1.039612        1.814251 12.888487
+Verified original par scores: Public
+Verified original par scores: H4
+Verified original par scores: H1
+Verified original par scores: H2
+
+==========================================================================================
+ LATER EVALUATION BASELINES
+==========================================================================================
+Public loss: 12.37367247
+H4 loss: 12.21149515
+H4 switch frequency: 3.60275235 %
+
+==========================================================================================
+ PART 13C — FINAL SCIENTIFIC RESULTS
+==========================================================================================
+
+A. LOCKED CONTROL PARAMETERS
+      control    alpha  shift_pp  val_switch_pct  val_loss
+     H1_shift 0.090706  0.638987        1.050958 12.905946
+    H1_switch 0.293128  2.064974        3.231643 13.029741
+H1_validation 0.150000  1.056694        1.793984 12.971673
+     H2_shift 0.092196  0.638987        1.270165 12.962713
+    H2_switch 0.299319  2.074506        3.242363 13.020093
+H2_validation 0.150000  1.039612        1.814251 12.888487
+
+B. LATER CONTROL PERFORMANCE
+      control      loss  switch_pct  H4_minus_control    female      male
+    H2_switch 12.833956    3.535348         -0.622460 -0.509397 -0.735524
+    H1_switch 12.793932    3.444226         -0.582437 -0.304154 -0.860720
+H1_validation 12.567462    2.244419         -0.355967 -0.121167 -0.590767
+H2_validation 12.567462    2.417515         -0.355967 -0.121167 -0.590767
+     H1_shift 12.458177    1.429417         -0.246682  0.007418 -0.500783
+     H2_shift 12.383918    1.487952         -0.172423  0.081602 -0.426448
+
+C. STATISTICAL INFERENCE
+      control  H4_minus_control       se   sim_low  sim_high        p   holm_p
+    H2_switch         -0.622460 0.311717 -1.460875  0.215954 0.048452 0.290709
+    H1_switch         -0.582437 0.307907 -1.410601  0.245727 0.061326 0.306629
+H1_validation         -0.355967 0.260584 -1.056850  0.344916 0.174875 0.699498
+H2_validation         -0.355967 0.266516 -1.072804  0.360870 0.184585 0.699498
+     H1_shift         -0.246682 0.258910 -0.943061  0.449697 0.342914 0.699498
+     H2_shift         -0.172423 0.250379 -0.845857  0.501012 0.492579 0.699498
+
+D. HARM AND BENEFIT DECOMPOSITION
+      control  changed     harm  benefit  H4_minus_control
+    H2_switch      208 1.468332 2.090792         -0.622460
+    H1_switch      212 1.471101 2.053538         -0.582437
+H1_validation      183 1.279215 1.635182         -0.355967
+H2_validation      183 1.272017 1.627984         -0.355967
+     H1_shift      162 1.190635 1.437317         -0.246682
+     H2_shift      165 1.247289 1.419712         -0.172423
+
+E. AUTOMATIC INTERPRETATION
+H2_switch            Delta=-0.622460 Holm p=0.29070948 | Difference remains uncertain
+H1_switch            Delta=-0.582437 Holm p=0.30662936 | Difference remains uncertain
+H1_validation        Delta=-0.355967 Holm p=0.69949826 | Difference remains uncertain
+H2_validation        Delta=-0.355967 Holm p=0.69949826 | Difference remains uncertain
+H1_shift             Delta=-0.246682 Holm p=0.69949826 | Difference remains uncertain
+H2_shift             Delta=-0.172423 Holm p=0.69949826 | Difference remains uncertain
+
+==========================================================================================
+ PART 13C COMPLETED SUCCESSFULLY
+==========================================================================================
+Existing models retrained       : 0
+Original H4 model modified      : False
+Validation matches              : 520
+Later evaluation matches        : 763
+New control configurations      : 6
+Validation tuning evaluations   : 12
+Paired statistical comparisons : 6
+Archive integrity verified      : True

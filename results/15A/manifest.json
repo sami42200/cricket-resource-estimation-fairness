@@ -1,0 +1,6 @@
+{
+  "independent_DL_inventory.parquet": "ede1d4f469f68c178c98732cf352dad5d226038d3035c5a9b4fca125739755b9",
+  "independent_match_audit.parquet": "bfb88ac88b8ed17c276b744840d53fdef0ef5c5f2fd16c3754561fc3b80865d4",
+  "independent_frozen_ball_records.parquet": "e59767ceda854ee5ac864f07270434f41397e9b893597e8b3bdb87de1e23c9c4",
+  "public_resource_ODI.npy": "92acab84d95ea1ea02ae6a56014e9fd928f7dc4be4a16ffabe59e7fba67a3277"
+}

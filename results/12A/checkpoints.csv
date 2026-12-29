@@ -1,0 +1,17 @@
+competition,candidate,reference,scope,n,changed_checkpoints,loss_difference_pp
+women,Proportional,Public,all,337,188,1.08309
+women,H1,Public,all,337,149,2.04006
+women,H2,Public,all,337,156,2.31701
+women,H2,H1,all,337,21,0.27695
+men,Proportional,Public,all,426,205,-0.07629
+men,H1,Public,all,426,172,1.87598
+men,H2,Public,all,426,154,1.67254
+men,H2,H1,all,426,40,-0.20344
+women,Proportional,Public,over12,291,34,1.03093
+women,H1,Public,over12,291,28,0.68729
+women,H2,Public,over12,291,29,0.34364
+women,H2,H1,over12,291,4,-0.34364
+men,Proportional,Public,over12,361,26,-2.63158
+men,H1,Public,over12,361,27,0.27701
+men,H2,Public,over12,361,24,0.1385
+men,H2,H1,over12,361,5,-0.1385

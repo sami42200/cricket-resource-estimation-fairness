@@ -1,0 +1,128 @@
+=====================================================================================
+ PART 12C — CRICKET PERFORMANCE MECHANISMS
+=====================================================================================
+
+Source: /kaggle/working/Part12A__w6n88ff.zip
+Eligible matches: 763
+Eligible checkpoints: 3810
+Women's matches: 337
+Men's matches: 426
+Country nodes: 105
+Unique country pairs: 414
+
+=====================================================================================
+H2 VERSUS PUBLIC
+=====================================================================================
+H2 changed stops: 310 | affected matches: 188
+
+BALANCED DECISION MECHANISMS
+State | Switches | Harm | Benefit | Net contribution (pp)
+-------------------------------------------------------------------------------------
+all                    310    3.90306    1.90828   +1.99477
+lower par              195    2.32610    1.13677   +1.18932
+higher par             115    1.57696    0.77151   +0.80545
+same par                 0    0.00000    0.00000   +0.00000
+0-1 wickets             79    1.13245    0.27814   +0.85431
+2-3 wickets            147    1.55164    1.16562   +0.38602
+4+ wickets              84    1.21897    0.46453   +0.75444
+higher total           165    1.98612    1.09309   +0.89303
+lower total            145    1.91694    0.81519   +1.10174
+rate up                232    2.60664    1.41936   +1.18728
+rate flat/down          78    1.29642    0.48892   +0.80749
+over 5                  81    1.07600    0.48846   +0.58754
+over 8                  59    0.80253    0.26426   +0.53827
+over 10                 61    0.80065    0.40285   +0.39780
+over 12                 53    0.53233    0.48752   +0.04481
+over 15                 34    0.44334    0.18436   +0.25898
+over 18                 22    0.24821    0.08083   +0.16738
+
+=====================================================================================
+H1 VERSUS PUBLIC
+=====================================================================================
+H1 changed stops: 321 | affected matches: 196
+
+BALANCED DECISION MECHANISMS
+State | Switches | Harm | Benefit | Net contribution (pp)
+-------------------------------------------------------------------------------------
+all                    321    3.97540    2.01739   +1.95802
+lower par              194    2.25708    1.13412   +1.12296
+higher par             127    1.71833    0.88327   +0.83505
+same par                 0    0.00000    0.00000   +0.00000
+0-1 wickets             80    1.09739    0.28987   +0.80751
+2-3 wickets            151    1.63332    1.22892   +0.40440
+4+ wickets              90    1.24469    0.49859   +0.74610
+higher total           163    1.87770    1.12900   +0.74870
+lower total            158    2.09770    0.88839   +1.20932
+rate up                231    2.49806    1.43109   +1.06696
+rate flat/down          90    1.47735    0.58629   +0.89106
+over 5                  87    1.24368    0.50285   +0.74083
+over 8                  61    0.73031    0.34705   +0.38325
+over 10                 59    0.76765    0.40027   +0.36738
+over 12                 55    0.54941    0.47010   +0.07932
+over 15                 34    0.42378    0.18436   +0.23942
+over 18                 25    0.26057    0.11276   +0.14782
+
+=====================================================================================
+ MULTIPLICITY-ADJUSTED MECHANISM TESTS
+=====================================================================================
+
+Model: H1
+Contrast: First total above vs at/below training mean
+Estimate: -0.897582 pp
+Standard error: 0.756913
+Simultaneous interval: [-2.894514, +1.099349]
+Nominal p-value: 0.23568318
+Holm-adjusted p-value: 1.00000000
+
+Model: H2
+Contrast: 4+ wickets lost vs 0-1
+Estimate: -1.279072 pp
+Standard error: 1.288928
+Simultaneous interval: [-4.679597, +2.121452]
+Nominal p-value: 0.32102516
+Holm-adjusted p-value: 1.00000000
+
+Model: H1
+Contrast: 4+ wickets lost vs 0-1
+Estimate: -1.143249 pp
+Standard error: 1.252609
+Simultaneous interval: [-4.447953, +2.161454]
+Nominal p-value: 0.36140306
+Holm-adjusted p-value: 1.00000000
+
+Model: H2
+Contrast: First total above vs at/below training mean
+Estimate: -0.408797 pp
+Standard error: 0.773687
+Simultaneous interval: [-2.449982, +1.632389]
+Nominal p-value: 0.59723916
+Holm-adjusted p-value: 1.00000000
+
+Model: H1
+Contrast: Required rate above vs at/below initial rate
+Estimate: -0.194817 pp
+Standard error: 0.644293
+Simultaneous interval: [-1.894627, +1.504993]
+Nominal p-value: 0.76236767
+Holm-adjusted p-value: 1.00000000
+
+Model: H2
+Contrast: Required rate above vs at/below initial rate
+Estimate: +0.177751 pp
+Standard error: 0.728632
+Simultaneous interval: [-1.744569, +2.100070]
+Nominal p-value: 0.80726880
+Holm-adjusted p-value: 1.00000000
+
+=====================================================================================
+ PART 12C COMPLETED SUCCESSFULLY
+=====================================================================================
+Original models retrained       : 0
+Original raw data reprocessed  : 0
+Eligible matches               : 763
+Eligible states                : 3810
+Country nodes                  : 105
+State summaries                : 102
+Statistical contrasts          : 6
+Decision switch records        : 631
+Archive integrity verified     : True

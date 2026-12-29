@@ -1,0 +1,173 @@
+================================================================================
+PART 15C | REAL-WORLD TERMINAL INTERRUPTION RECONSTRUCTION
+================================================================================
+
+MATCH INVENTORY
+--------------------------------------------------------------------------------
+evidence  R  S  All
+fmt sex            
+ODI M     4  0    4
+T20 F     2  0    2
+    M     2  4    6
+All       8  4   12
+
+All 12 recorded margins agree with stored thresholds.
+
+RESOURCE TABLE VERIFICATION
+--------------------------------------------------------------------------------
+Source file: /kaggle/working/DLS_PAPER_2/validation_freeze/v1/public_resources/public_resource_ODI.npy
+SHA256: 92acab84d95ea1ea02ae6a56014e9fd928f7dc4be4a16ffabe59e7fba67a3277
+Shape: (301, 11)
+ODI initial resources: 1000
+T20 initial resources: 566
+Original Part 15A resource fingerprint verified.
+
+================================================================================
+MATCH-LEVEL TERMINAL PAR RECONSTRUCTION
+================================================================================
+     id fmt sex         chaser evidence  first  balls  wkts  score  recorded_par  public_par  gap  margin  public_margin  changed
+1526566 T20   F    West_Indies        R    211     60     3     61           101          99   -2     -40            -38    False
+1528302 T20   M         France        S    207     48     4     67            95          88   -7     -28            -21    False
+1531698 ODI   M          Nepal        R    305    221     7    155           257         245  -12    -102            -90    False
+1538455 T20   M          Nepal        R    188     69     2    114            95          98    3      19             16    False
+1532480 ODI   M      Australia        R    284    254     9    191           277         270   -7     -86            -79    False
+1545676 T20   M     Luxembourg        S    156     84     4     97           103         104    1      -6             -7    False
+1545677 T20   M Czech_Republic        R    211     53     5     24           115         106   -9     -91            -82    False
+1552917 T20   M       Botswana        S    183     96     6    146           152         144   -8      -6              2     True
+1525657 ODI   M   South_Africa        R    322    168     4    145           190         170  -20     -45            -25    False
+1554570 T20   M       Malaysia        S    140     60     5     72            79          75   -4      -7             -3    False
+1539438 ODI   M          India        R    134    156     7    113           109         105   -4       4              8    False
+1539521 T20   F     Bangladesh        R    177    114     7    107           171         166   -5     -64            -59    False
+
+================================================================================
+PRIMARY AND SENSITIVITY RESULTS
+================================================================================
+     group  n  mean_gap     MAE    RMSE  median_abs  max_abs  below  exact  above  changed  opposite  public_ties  agreement_pct
+  report_8  8   -7.0000  7.7500  9.5394         6.0       20      7      0      1        0         0            0       100.0000
+    all_12 12   -6.1667  6.8333  8.4558         6.0       20     10      0      2        1         1            0        91.6667
+sequence_4  4   -4.5000  5.0000  5.7009         5.5        8      3      0      1        1         1            0        75.0000
+  strict_6  6   -5.1667  6.1667  7.1063         5.5       12      5      0      1        0         0            0       100.0000
+report_ODI  4  -10.7500 10.7500 12.3390         9.5       20      4      0      0        0         0            0       100.0000
+   all_ODI  4  -10.7500 10.7500 12.3390         9.5       20      4      0      0        0         0            0       100.0000
+report_T20  4   -3.2500  4.7500  5.4544         4.0        9      3      0      1        0         0            0       100.0000
+   all_T20  8   -3.8750  4.8750  5.5790         4.5        9      6      0      2        1         1            0        87.5000
+
+================================================================================
+PRACTICAL MAGNITUDE OF PAR-SCORE DIFFERENCES
+================================================================================
+   group  n  threshold_runs  within_threshold  exceeding_threshold  exceeding_pct
+report_8  8               0                 0                    8        100.000
+report_8  8               1                 0                    8        100.000
+report_8  8               2                 1                    7         87.500
+report_8  8               3                 2                    6         75.000
+report_8  8               5                 4                    4         50.000
+report_8  8              10                 6                    2         25.000
+report_8  8              15                 7                    1         12.500
+report_8  8              20                 8                    0          0.000
+  all_12 12               0                 0                   12        100.000
+  all_12 12               1                 1                   11         91.667
+  all_12 12               2                 2                   10         83.333
+  all_12 12               3                 3                    9         75.000
+  all_12 12               5                 6                    6         50.000
+  all_12 12              10                10                    2         16.667
+  all_12 12              15                11                    1          8.333
+  all_12 12              20                12                    0          0.000
+strict_6  6               0                 0                    6        100.000
+strict_6  6               1                 0                    6        100.000
+strict_6  6               2                 1                    5         83.333
+strict_6  6               3                 2                    4         66.667
+strict_6  6               5                 3                    3         50.000
+strict_6  6              10                 5                    1         16.667
+strict_6  6              15                 6                    0          0.000
+strict_6  6              20                 6                    0          0.000
+
+================================================================================
+LEAVE-ONE-MATCH-OUT ROBUSTNESS
+================================================================================
+          mean_gap_min  mean_gap_max  MAE_min  MAE_max  RMSE_min  RMSE_max  changed_min  changed_max  opposite_min  opposite_max
+cohort                                                                                                                          
+all_12         -7.0000       -4.9091   5.6364   7.3636    6.4526    8.8266            0            1             0             1
+report_8       -8.4286       -5.1429   6.0000   8.5714    6.8452   10.1700            0            0             0             0
+strict_6       -6.8000       -3.8000   5.0000   7.0000    5.6391    7.7330            0            0             0             0
+
+================================================================================
+DECISION DISAGREEMENTS
+================================================================================
+     id fmt   chaser evidence  score  recorded_par  public_par recorded_result public_result  gap  opposite_winner
+1552917 T20 Botswana        S    146           152         144        defender        chaser   -8             True
+
+Largest absolute discrepancies
+     id fmt         chaser evidence  recorded_par  public_par  gap  abs_gap  changed
+1525657 ODI   South_Africa        R           190         170  -20       20    False
+1531698 ODI          Nepal        R           257         245  -12       12    False
+1545677 T20 Czech_Republic        R           115         106   -9        9    False
+1552917 T20       Botswana        S           152         144   -8        8     True
+1528302 T20         France        S            95          88   -7        7    False
+1532480 ODI      Australia        R           277         270   -7        7    False
+
+================================================================================
+CLOSE-MATCH SENSITIVITY
+================================================================================
+  cohort  recorded_margin_limit  n   MAE  mean_gap  decision_changes  opposite_winners  public_ties
+report_8                      5  1 4.000   -4.0000                 0                 0            0
+report_8                     10  1 4.000   -4.0000                 0                 0            0
+report_8                     15  1 4.000   -4.0000                 0                 0            0
+report_8                     20  2 3.500   -0.5000                 0                 0            0
+report_8                     30  2 3.500   -0.5000                 0                 0            0
+report_8                     50  4 7.250   -5.7500                 0                 0            0
+  all_12                      5  1 4.000   -4.0000                 0                 0            0
+  all_12                     10  4 4.250   -3.7500                 1                 1            0
+  all_12                     15  4 4.250   -3.7500                 1                 1            0
+  all_12                     20  5 4.000   -2.4000                 1                 1            0
+  all_12                     30  6 4.500   -3.1667                 1                 1            0
+  all_12                     50  8 6.125   -5.1250                 1                 1            0
+
+================================================================================
+PART 15C COMPLETED SUCCESSFULLY
+================================================================================
+
+ PRIMARY REPORT-SUPPORTED
+Matches: 8
+Mean signed gap: -7.0
+Mean absolute gap: 7.75
+Median absolute gap: 6.0
+Maximum absolute gap: 20
+Exact par agreements: 0
+Decision changes: 0
+Opposite winners: 0
+Public ties: 0
+Decision agreement (%): 100.0
+
+ EXTENDED ALL CASES
+Matches: 12
+Mean signed gap: -6.1667
+Mean absolute gap: 6.8333
+Median absolute gap: 6.0
+Maximum absolute gap: 20
+Exact par agreements: 0
+Decision changes: 1
+Opposite winners: 1
+Public ties: 0
+Decision agreement (%): 91.667
+
+ STRICT SENSITIVITY
+Matches: 6
+Mean signed gap: -5.1667
+Mean absolute gap: 6.1667
+Median absolute gap: 5.5
+Maximum absolute gap: 12
+Exact par agreements: 0
+Decision changes: 0
+Opposite winners: 0
+Public ties: 0
+Decision agreement (%): 100.0
+
+================================================================================
+All internal consistency checks passed.
+No models refitted.
+No previously completed experiments repeated.
+Exported CSV tables: 10
+
+Output ZIP: /kaggle/working/Part15C_57kabfm4.zip
+ZIP SHA256: a180964ccb97dbc63973adb15ebaa1c76b1f96048e2bc248065f4701b518eb19
+/kaggle/working/Part15C_57kabfm4.zip

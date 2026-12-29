@@ -1,0 +1,150 @@
+=====================================================================================
+ PART 11B — MATCH-LEVEL DECISION CONSEQUENCES
+=====================================================================================
+
+-------------------------------------------------------------------------------------
+T20 — WOMEN
+-------------------------------------------------------------------------------------
+Eligible matches                 : 337
+Affected matches                 : 19
+Disagreement frequency           : 5.63798%
+Eligible checkpoints             : 1698
+Changed checkpoints              : 21
+Checkpoint disagreement rate     : 1.23675%
+Beneficial switches              : 6
+Harmful switches                 : 15
+Beneficial switch percentage     : 28.57143%
+Harmful switch percentage        : 71.42857%
+Overall H2 minus H1              : +0.276954 pp
+Conditional H2 minus H1          : +4.912281 pp
+Possible count combinations      : 6
+
+MATCH-LEVEL IDENTIFICATION BOUNDS
+BETTER            4 to   6 matches
+WORSE            13 to  15 matches
+NEUTRAL           0 to   2 matches
+
+-------------------------------------------------------------------------------------
+T20 — MEN
+-------------------------------------------------------------------------------------
+Eligible matches                 : 426
+Affected matches                 : 36
+Disagreement frequency           : 8.45070%
+Eligible checkpoints             : 2112
+Changed checkpoints              : 40
+Checkpoint disagreement rate     : 1.89394%
+Beneficial switches              : 21
+Harmful switches                 : 19
+Beneficial switch percentage     : 52.50000%
+Harmful switch percentage        : 47.50000%
+Overall H2 minus H1              : -0.203443 pp
+Conditional H2 minus H1          : -2.407407 pp
+Possible count combinations      : 15
+
+MATCH-LEVEL IDENTIFICATION BOUNDS
+BETTER           17 to  21 matches
+WORSE            15 to  19 matches
+NEUTRAL           0 to   4 matches
+
+-------------------------------------------------------------------------------------
+ODI — WOMEN
+-------------------------------------------------------------------------------------
+Eligible matches                 : 38
+Affected matches                 : 1
+Disagreement frequency           : 2.63158%
+Eligible checkpoints             : 170
+Changed checkpoints              : 1
+Checkpoint disagreement rate     : 0.58824%
+Beneficial switches              : 0
+Harmful switches                 : 1
+Beneficial switch percentage     : 0.00000%
+Harmful switch percentage        : 100.00000%
+Overall H2 minus H1              : +0.219298 pp
+Conditional H2 minus H1          : +8.333333 pp
+Possible count combinations      : 1
+
+MATCH-LEVEL IDENTIFICATION BOUNDS
+BETTER            0 to   0 matches
+WORSE             1 to   1 matches
+NEUTRAL           0 to   0 matches
+
+-------------------------------------------------------------------------------------
+ODI — MEN
+-------------------------------------------------------------------------------------
+Eligible matches                 : 113
+Affected matches                 : 14
+Disagreement frequency           : 12.38938%
+Eligible checkpoints             : 542
+Changed checkpoints              : 16
+Checkpoint disagreement rate     : 2.95203%
+Beneficial switches              : 7
+Harmful switches                 : 9
+Beneficial switch percentage     : 43.75000%
+Harmful switch percentage        : 56.25000%
+Overall H2 minus H1              : +0.029499 pp
+Conditional H2 minus H1          : +0.238095 pp
+Possible count combinations      : 6
+
+MATCH-LEVEL IDENTIFICATION BOUNDS
+BETTER            5 to   7 matches
+WORSE             7 to   9 matches
+NEUTRAL           0 to   2 matches
+
+=====================================================================================
+ PART 11B — INTERACTION DECOMPOSITION
+=====================================================================================
+
+T20
+-------------------------------------------------------------------------------------
+Women's disagreement frequency    : 5.637982%
+Men's disagreement frequency      : 8.450704%
+Women's conditional loss change   : +4.912281 pp
+Men's conditional loss change     : -2.407407 pp
+Unadjusted interaction            : +0.480396 pp
+Frequency contribution            : -0.035228 pp
+Conditional loss contribution     : +0.515624 pp
+Decomposition residual            : 0.000000000000
+
+REFERENCE-GROUP SENSITIVITY
+Frequency at men's loss           : +0.067714 pp
+Frequency at women's loss         : -0.138169 pp
+Consequences at women's frequency : +0.412683 pp
+Consequences at men's frequency   : +0.618565 pp
+
+ODI
+-------------------------------------------------------------------------------------
+Women's disagreement frequency    : 2.631579%
+Men's disagreement frequency      : 12.389381%
+Women's conditional loss change   : +8.333333 pp
+Men's conditional loss change     : +0.238095 pp
+Unadjusted interaction            : +0.189800 pp
+Frequency contribution            : -0.418191 pp
+Conditional loss contribution     : +0.607991 pp
+Decomposition residual            : 0.000000000000
+
+REFERENCE-GROUP SENSITIVITY
+Frequency at men's loss           : -0.023233 pp
+Frequency at women's loss         : -0.813150 pp
+Consequences at women's frequency : +0.213033 pp
+Consequences at men's frequency   : +1.002950 pp
+
+=====================================================================================
+ PART 11B COMPLETED SUCCESSFULLY
+=====================================================================================
+Existing models retrained       : 0
+Existing matches reprocessed   : 0
+Competition groups analysed    : 4
+Decompositions performed       : 2
+Feasible count combinations    : 28
+Execution time                 : 0.49 seconds
+
+DOWNLOAD RESULTS
+/kaggle/working/Part_11B.zip
+/kaggle/working/Part_11B.zip
+
+SCIENTIFIC LIMITATIONS
+Identification bounds use recorded aggregate constraints.
+Actual match identities have not been reconstructed.
+Conditional results are exploratory.
+No new independent statistical replication is claimed.
+The original adjusted replication result remains unchanged.

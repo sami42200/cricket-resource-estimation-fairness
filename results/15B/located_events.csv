@@ -1,0 +1,12 @@
+﻿match_id,date,format,gender,batting_first,batting_second,classification,balls,over_ball,runs,wickets,event,timing_source
+1525653,2026-03-13,ODI,male,Pakistan,Bangladesh,mid_chase_candidate,39,6.3,27,3,40,https://www.bssnews.net/sports/368855
+1531699,2026-05-01,ODI,male,Nepal,United Arab Emirates,mid_chase_candidate,25,4.1,36,1,26,https://epaper.ekantipur.com/kathmandupost/download/2026-05-02#page=6
+1531702,2026-05-12,ODI,male,Scotland,Nepal,mid_chase_candidate,120,20.0,77,3,121,https://sports.ndtv.com/cricket/live-commentary/nep-vs-sco-match-104-kirtipur-npsc05122026270460
+1532651,2026-05-13,T20,male,Cook Islands,Vanuatu,interval_candidate,0,0.0,0,0,0,https://timesofindia.indiatimes.com/sports/cricket/match-center-scorecard/cook-islands-vs-vanuatu-live-score-update-super-six-match-4-icc-mens-t20-world-cup-east-asia-pacific-qualifier-2026/vancki05132026270398
+1543373,2026-07-12,T20,male,Hungary,Turkey,mid_chase_candidate,22,3.4,24,2,25,https://www.moneycontrol.com/sports/cricket/match-info/hungary-vs-turkiye/15665/huntur07122026271920.html?is_app=1
+1546384,2026-07-28,T20,male,Turkey,Israel,mid_chase_candidate,41,6.5,41,2,44,https://timesofindia.indiatimes.com/sports/cricket/match-center-scorecard/israel-vs-turkiye-live-score-update-match-8-eca-mens-european-cup-2026/turirl07282026272590
+1549531,2026-09-09,ODI,male,South Africa,Namibia,multiple_stops,129,21.3,76,3,135,https://sports.ndtv.com/cricket/nam-sa-graphs/nam-vs-sa-1st-odi-windhoek-nasa09092026273847
+1539437,2026-11-04,ODI,male,New Zealand,India,multiple_stops,65,10.5,54,1,68,https://www.hindustantimes.com/cricket/live-full-scorecard-nz-vs-ind-nz-in-nz-5-odis-2026-1st-odi-new-zealand-vs-india-odi-nzin11042026271651
+1539437,2026-11-04,ODI,male,New Zealand,India,multiple_stops,72,12.0,64,1,75,https://www.hindustantimes.com/cricket/live-full-scorecard-nz-vs-ind-nz-in-nz-5-odis-2026-1st-odi-new-zealand-vs-india-odi-nzin11042026271651
+1528708,2026-11-27,T20,male,Australia,England,multiple_stops,36,6.0,53,3,37,https://www.hindustantimes.com/cricket/match-stats-aus-vs-eng-eng-in-aus-5-t20is-2026-3rd-t20i-australia-vs-england-t20-auen11272026270244
+1528708,2026-11-27,T20,male,Australia,England,multiple_stops,52,8.4,91,3,54,https://www.hindustantimes.com/cricket/match-stats-aus-vs-eng-eng-in-aus-5-t20is-2026-3rd-t20i-australia-vs-england-t20-auen11272026270244
